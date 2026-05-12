@@ -1,0 +1,9 @@
+{
+  "id": "SR-014",
+  "rule_code": "SR-014",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：项目设 1 名负责人、每个课题均设 1 名负责人、项目负责人最多兼任 1 个课题负责人。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

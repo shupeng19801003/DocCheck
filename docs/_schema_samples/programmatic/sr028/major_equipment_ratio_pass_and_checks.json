@@ -1,0 +1,9 @@
+{
+  "id": "SR-028",
+  "rule_code": "SR-028",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：项目类型识别、配套与国拨比例 ≥ 5:1（重大技术装备类）。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

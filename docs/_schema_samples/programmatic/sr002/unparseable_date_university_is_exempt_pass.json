@@ -1,0 +1,9 @@
+{
+  "id": "SR-002",
+  "rule_code": "SR-002",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：注册时间早于 2025-01-01。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

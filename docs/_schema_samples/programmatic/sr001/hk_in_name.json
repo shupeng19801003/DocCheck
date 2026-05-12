@@ -1,0 +1,52 @@
+{
+  "id": "SR-001",
+  "rule_code": "SR-001",
+  "conclusion": "不通过",
+  "rationale": "[中国大陆境内注册的科研院所、高等学校和企业等：不通过] 港澳台关键词 + 抽取「单位性质」与名称形态的联合判断。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR001-LEGAL_PERSON",
+      "title": "具有独立法人资格",
+      "review_result": "通过",
+      "rationale": "基于统一社会信用代码与单位性质的启发式核验，非法律效力认定。",
+      "per_unit": [
+        {
+          "role": "lead",
+          "name": "香港某某研究院",
+          "review_result": "通过",
+          "rationale": "存在统一社会信用代码或有效形态的 组织机构代码（18 位统一码或既往 9 位代码），推定为登记主体。"
+        }
+      ]
+    },
+    {
+      "check_id": "CHK-SR001-MAINLAND_ELIGIBLE",
+      "title": "中国大陆境内注册的科研院所、高等学校和企业等",
+      "review_result": "不通过",
+      "rationale": "港澳台关键词 + 抽取「单位性质」与名称形态的联合判断。",
+      "per_unit": [
+        {
+          "role": "lead",
+          "name": "香港某某研究院",
+          "review_result": "不通过",
+          "rationale": "名称或所在地出现港澳台/境外相关表述。"
+        }
+      ]
+    },
+    {
+      "check_id": "CHK-SR001-NO_STATE_ORGAN_APPLICANT",
+      "title": "国家机关不得作为申报单位",
+      "review_result": "通过",
+      "rationale": "牵头单位与参与单位名称均与常见机关/司法序列模式比对，任一命中即不通过。",
+      "per_unit": [
+        {
+          "role": "lead",
+          "name": "香港某某研究院",
+          "review_result": "通过",
+          "rationale": "牵头单位名称未命中常见国家机关高风险模式。"
+        }
+      ]
+    }
+  ]
+}

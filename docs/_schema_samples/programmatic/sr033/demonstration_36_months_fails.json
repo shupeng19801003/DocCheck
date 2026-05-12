@@ -1,0 +1,27 @@
+{
+  "id": "SR-033",
+  "rule_code": "SR-033",
+  "conclusion": "不通过",
+  "rationale": "[实施年限与类别要求：不通过] duration_months=36 个月，不在「重大示范验证类」要求的 48–60 个月（4–5 年）内。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR033-PROJECT_KIND",
+      "title": "项目类别识别",
+      "review_result": "通过",
+      "rationale": "识别为「重大示范验证类」（关键词命中：「应用示范」）；适用年限区间为 4–5 年（48–60 个月）。",
+      "classified_kind": "major_demonstration"
+    },
+    {
+      "check_id": "CHK-SR033-DURATION_FOR_KIND",
+      "title": "实施年限与类别要求",
+      "review_result": "不通过",
+      "rationale": "duration_months=36 个月，不在「重大示范验证类」要求的 48–60 个月（4–5 年）内。",
+      "duration_months": 36,
+      "allowed_months_min": 48,
+      "allowed_months_max": 60,
+      "classified_kind": "major_demonstration"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "SR-002",
+  "rule_code": "SR-002",
+  "conclusion": "疑似有问题",
+  "rationale": "程序化项无法核验（结论=未检，归并为「疑似有问题」）。 未抽取到牵头单位或参与单位名称，程序化项无法核验。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+      "title": "注册时间早于 2025-01-01",
+      "review_result": "未检",
+      "rationale": "无单位信息。",
+      "per_unit": []
+    }
+  ]
+}

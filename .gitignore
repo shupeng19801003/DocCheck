@@ -1,0 +1,48 @@
+# ---------------------------------------------------------------------------
+# DocCheck 仓库根 · 请勿提交运行时数据、密钥与本地脚本产物
+# ---------------------------------------------------------------------------
+
+# --- 环境与密钥（勿提交；示例文件 server/.env.example 应入库）---
+server/.env
+.env
+.env.local
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+htmlcov/
+.coverage
+coverage.xml
+
+# --- 服务端运行时（与 Settings 默认值 / README 一致）---
+server/uploads/
+
+# SQLite 缓存 / 运行时库（qichacha、视觉缓存、`vision_cache_db_path` 等在 server 下产生的库）
+server/*.db
+server/**/*.db
+
+# 本地脚本与分析输出（冒烟、冒烟 E2E 落盘脚本等）
+server/out/
+
+# 全链路脚本写入的大 JSON（见 docs/技术架构与流程说明、`server/README.md`）；需入库的样例放在 docs/_schema_samples/ 或 tests/fixtures/
+docs/_test_output/
+
+# --- 编辑器 / OS ---
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

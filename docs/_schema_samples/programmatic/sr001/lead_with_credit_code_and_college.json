@@ -1,0 +1,9 @@
+{
+  "id": "SR-001",
+  "rule_code": "SR-001",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：具有独立法人资格、中国大陆境内注册的科研院所、高等学校和企业等、国家机关不得作为申报单位。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

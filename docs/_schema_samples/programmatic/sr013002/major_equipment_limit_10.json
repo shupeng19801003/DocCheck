@@ -1,0 +1,9 @@
+{
+  "id": "SR-013-002",
+  "rule_code": "SR-013-002",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：参与单位（含牵头）总数 ≤ 10（重大技术装备类）。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

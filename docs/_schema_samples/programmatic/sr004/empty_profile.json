@@ -1,0 +1,31 @@
+{
+  "id": "SR-004",
+  "rule_code": "SR-004",
+  "conclusion": "疑似有问题",
+  "rationale": "程序化项无法核验（结论=未检，归并为「疑似有问题」）。 未抽取到项目负责人或课题负责人，程序化项无法核验。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+      "title": "高级职称或博士学位",
+      "review_result": "未检",
+      "rationale": "无人员信息。",
+      "per_person": []
+    },
+    {
+      "check_id": "CHK-SR004-AGE_LIMIT",
+      "title": "出生日期 ≥ 1966-01-01",
+      "review_result": "未检",
+      "rationale": "无人员信息。",
+      "per_person": []
+    },
+    {
+      "check_id": "CHK-SR004-WORKING_MONTHS",
+      "title": "年均投入 ≥ 6.0 个月",
+      "review_result": "未检",
+      "rationale": "无人员信息。",
+      "per_person": []
+    }
+  ]
+}

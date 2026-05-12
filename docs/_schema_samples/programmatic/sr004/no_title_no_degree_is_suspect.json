@@ -1,0 +1,58 @@
+{
+  "id": "SR-004",
+  "rule_code": "SR-004",
+  "conclusion": "疑似有问题",
+  "rationale": "[高级职称（含副高）或博士学位：疑似有问题] 对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+      "title": "高级职称（含副高）或博士学位",
+      "review_result": "疑似有问题",
+      "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+      "per_person": [
+        {
+          "role": "project_leader",
+          "name": "周七",
+          "title": null,
+          "degree": null,
+          "review_result": "疑似有问题",
+          "rationale": "项目负责人周七：未抽取到 title / degree 字段。"
+        }
+      ]
+    },
+    {
+      "check_id": "CHK-SR004-AGE_LIMIT",
+      "title": "出生日期 ≥ 1966-01-01",
+      "review_result": "通过",
+      "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+      "per_person": [
+        {
+          "role": "project_leader",
+          "name": "周七",
+          "birth_date": "1980-01-01",
+          "review_result": "通过",
+          "rationale": "项目负责人周七：出生日期 1980-01-01 ≥ 截止日期 1966-01-01。"
+        }
+      ]
+    },
+    {
+      "check_id": "CHK-SR004-WORKING_MONTHS",
+      "title": "年均投入 ≥ 6.0 个月",
+      "review_result": "通过",
+      "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+      "per_person": [
+        {
+          "role": "project_leader",
+          "name": "周七",
+          "total_invested_months": 18,
+          "duration_months": 36,
+          "per_year_months": 6.0,
+          "review_result": "通过",
+          "rationale": "项目负责人周七：总投入 18 月 / 3 年 = 年均 6.00 月 ≥ 6.0。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# 开发/CI：与 pyproject 中 ruff、mypy 配置配合
+ruff>=0.6
+mypy>=1.11

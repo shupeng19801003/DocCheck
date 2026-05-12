@@ -1,0 +1,9 @@
+{
+  "id": "SR-032",
+  "rule_code": "SR-032",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：实施年限（第1点）：重大技术装备类 3–4 年。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

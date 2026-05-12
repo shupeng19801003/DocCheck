@@ -1,0 +1,18 @@
+{
+  "id": "SR-013-002",
+  "rule_code": "SR-013-002",
+  "conclusion": "疑似有问题",
+  "rationale": "[参与单位总数 vs 类型上限：未检] 项目类型未识别，无法确定上限。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR013-002-PARTICIPANT_COUNT",
+      "title": "参与单位总数 vs 类型上限",
+      "review_result": "未检",
+      "rationale": "项目类型未识别，无法确定上限。",
+      "participant_count": 0,
+      "limit": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "SR-002",
+  "rule_code": "SR-002",
+  "conclusion": "疑似有问题",
+  "rationale": "[注册时间早于 2025-01-01：疑似有问题] 比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+      "title": "注册时间早于 2025-01-01",
+      "review_result": "疑似有问题",
+      "rationale": "比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+      "per_unit": [
+        {
+          "role": "lead",
+          "name": "某某科技有限公司",
+          "registration_source": null,
+          "review_result": "疑似有问题",
+          "rationale": "牵头单位缺少可用的成立/注册日期：档案 registration_date='二〇〇〇年八月'；盖章营业执照路径不可用。 建议核对执照或开启企查查回填。",
+          "registration_date": "二〇〇〇年八月",
+          "effective_registration_source": null,
+          "registration_date_used_for_sr002": null,
+          "business_license_snapshot": null
+        }
+      ]
+    }
+  ]
+}

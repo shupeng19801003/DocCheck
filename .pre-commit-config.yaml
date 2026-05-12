@@ -1,0 +1,9 @@
+# 本地与 CI 对齐：ruff 规则见 server/pyproject.toml
+# 安装：pip install pre-commit && pre-commit install
+# 手跑：pre-commit run --all-files
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.10
+    hooks:
+      - id: ruff
+        files: ^server/(app|tests)/.*\.py$

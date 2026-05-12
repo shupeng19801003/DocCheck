@@ -1,0 +1,537 @@
+{
+  "ruleset_id": "形式审查要点【2026】",
+  "ruleset_version": "2026-01",
+  "$comment": "由 extract_rules_from_xlsx.py 自 Excel 导出；实现侧可增补 section_hints",
+  "superseded_by": "formal-review-rules-SR-2026.json",
+  "superseded_note": "默认审查规则包以管理表 SR-001～SR-033 为准；本文件保留作政策原文（要点表）对照。",
+  "items": [
+    {
+      "id": "FR2026-001_申报单位_主体资格",
+      "category": "申报单位",
+      "title": "主体资格",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（一）项目牵头申报单位和参与单位应为中国大陆境内注册的科研院所、高等学校和企业等，具有独立法人资格，有较强的科技研发能力和条件，运行管理规范。国家机关不得作为申报单位进行申报。",
+      "workscheme_alignment": "项目牵头申报单位和参与单位应为中国大陆境内注册的科研院所、高等学校和企业等，具有独立法人资格，有较强的科技研发能力和条件，运行管理规范。国家机关不得作为申报单位进行申报。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-002_申报单位_注册时间",
+      "category": "申报单位",
+      "title": "注册时间",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（二）注册时间在2024年9月30日前。",
+      "workscheme_alignment": "申报单位注册时间应在2024年9月30日前。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-003_申报单位_诚信状况",
+      "category": "申报单位",
+      "title": "诚信状况",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（三）诚信状况良好，无在惩戒执行期内的科研严重失信行为记录和相关社会领域信用“黑名单”记录。",
+      "workscheme_alignment": "申报单位应确保诚信状况良好，无在惩戒执行期内的科研严重失信行为记录和相关社会领域信用“黑名单”记录。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-004_申报人_项目课题负责人",
+      "category": "申报人",
+      "title": "项目/课题负责人",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（一）项目（课题）负责人应具有高级职称或博士学位，原则上不超过60周岁（1966年1月1日以后出生）。项目（课题）负责人应保证充足的工作时间，原则上每年用于项目（课题）的工作时间不少于6个月。",
+      "workscheme_alignment": "项目（课题）负责人应具有高级职称或博士学位，原则上不超过60周岁（1966年1月1日以后出生）。项目（课题）负责人应保证充足的工作时间，原则上每年用于项目（课题）的工作时间不少于6个月。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-005_申报人_二项目课题负责人应为该项目课题主体研究思路的提出者和实际主持研究的科",
+      "category": "申报人",
+      "title": "（二）项目（课题）负责人应为该项目（课题）主体研究思路的提出者和实际主持研究的科",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（二）项目（课题）负责人应为该项目（课题）主体研究思路的提出者和实际主持研究的科研人员。",
+      "workscheme_alignment": "项目（课题）负责人应为该项目（课题）主体研究思路的提出者和实际主持研究的科研人员；项目负责人是项目资金使用的直接责任人。申报人在本次申报中作为项目（课题）负责人仅限申报1项。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-006_申报人_三受聘于内地单位的外籍科学家及港澳台地区科学家可作为项目课题负责人全职",
+      "category": "申报人",
+      "title": "（三）受聘于内地单位的外籍科学家及港澳台地区科学家可作为项目（课题）负责人，全职",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（三）受聘于内地单位的外籍科学家及港澳台地区科学家可作为项目（课题）负责人，全职受聘人员须由内地聘用单位提供全职聘用的有效材料，非全职受聘人员须由内地聘用单位和境外聘用单位同时提供聘用的有效材料。",
+      "workscheme_alignment": "",
+      "excel_disposition_hint": null,
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-007_申报人_联合限项",
+      "category": "申报人",
+      "title": "联合限项",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（四）申报人在本次申报中作为项目（课题）负责人仅限申报1项；本重大专项的专项专家组成员及指南编制专家不得参与申报；中央和地方各级国家机关及港澳特别行政区的公务人员（包括行使科技计划管理职能的其他人员）不得申报项目（课题）。\n项目（课题）负责人、项目骨干申报的专项项目和在研国家科技重大专项、国家重点研发计划重点专项项目总数不超过2个，国家科技重大专项、国家重点研发计划重点专项在研项目（课题）负责人不得作为项目（课题）负责人申报。其中，中央财政专项资金预算不超过400万元的“政府间国际科技创新合作”重点专项项目和“战略性科技创新合作”重点专项港澳台项目，不在限项范围内；国家科技重大专项、国家重点研发计划重点专项的在研项目（课题）负责人和项目骨干不得因申报新项目而退出在研项目；退出项目研发团队后，在原项目执行期内原则上不得牵头或参与申报新的国家科技重大专项。\n对于本重大专项的项目（课题）负责人，需与国家自然科学基金重大项目（限项目负责人和课题负责人）、卓越研究群体项目（原基础科学中心项目，限学术带头人和骨干成员）、国家重大科研仪器研制项目（限部门推荐项目的项目负责人和具有高级职称的主要参与者）实施联合限项，项目（课题）负责人与项目骨干同期申报和在研的以上专项项目数原则上不得超过2个。本重大专项申报项目（课题）负责人不得作为申报和在研国家自然科学基金重大项目、卓越研究群体项目及国家重大科研仪器研制项目的项目（课题）负责人或学术带头人。\n项目任务书执行期（包括获批延期后执行期）到2026年12月31日前的在研项目（含任务或课题）不在限项范围内。",
+      "workscheme_alignment": "若存在项目（课题）负责人为本重大专项的专项专家组成员、指南编制专家或总师办、专项办、项目管理中心工作人员，或为中央和地方各级国家机关及港澳特别行政区的公务人员（包括行使科技计划管理职能的其他人员）的，按照方案三处理，形式审查不通过。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-008_申报人_若存在项目骨干成员或一般参与人员其他研究人员为本重大专项的专项专家组成员指",
+      "category": "申报人",
+      "title": "若存在项目骨干成员或一般参与人员（其他研究人员）为本重大专项的专项专家组成员、指",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "",
+      "workscheme_alignment": "若存在项目骨干成员或一般参与人员（其他研究人员）为本重大专项的专项专家组成员、指南编制专家或总师办、专项办、项目管理中心工作人员，或为中央和地方各级国家机关及港澳特别行政区的公务人员（包括行使科技计划管理职能的其他人员）的，按照方案二处理，项目申报团队应承诺在项目立项等后续环节中删除该名申报人。",
+      "excel_disposition_hint": "补充/修改相关材料",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-009_申报人_审查人员根据形式审查条件要求中的限项要求结合申报人在国科管系统中显示的已有项目",
+      "category": "申报人",
+      "title": "审查人员根据形式审查条件要求中的限项要求，结合申报人在国科管系统中显示的已有项目",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "",
+      "workscheme_alignment": "审查人员根据形式审查条件要求中的限项要求，结合申报人在国科管系统中显示的已有项目（包括在研项目、正在申请的项目和已退出的项目）及其担任角色和工作时间，审查申报人是否满足限项和工作时长等要求。",
+      "excel_disposition_hint": null,
+      "excel_checklisted": false,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-010_申报人_若项目课题负责人不满足上述要求按照方案三处理形式审查不通过",
+      "category": "申报人",
+      "title": "若项目（课题）负责人不满足上述要求，按照方案三处理，形式审查不通过",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "",
+      "workscheme_alignment": "若项目（课题）负责人不满足上述要求，按照方案三处理，形式审查不通过。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-011_申报人_若存在项目课题骨干成员或一般参与人员其他研究人员不符合上述要求的按照方",
+      "category": "申报人",
+      "title": "若存在项目（课题）骨干成员或一般参与人员（其他研究人员）不符合上述要求的，按照方",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "",
+      "workscheme_alignment": "若存在项目（课题）骨干成员或一般参与人员（其他研究人员）不符合上述要求的，按照方案二处理，项目申报团队应承诺在项目立项等后续环节中删除该名申报人。",
+      "excel_disposition_hint": "补充/修改相关材料",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-012_申报人_诚信状况",
+      "category": "申报人",
+      "title": "诚信状况",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（五）诚信状况良好，无在惩戒执行期内的科研严重失信行为记录和相关社会领域信用“黑名单”记录。",
+      "workscheme_alignment": "根据国科管系统反馈的信息，审查项目申报人的诚信状况。若存在项目（课题）负责人不满足上述要求的，按照方案三处理，形式审查不通过；",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-013_申报人_若存在项目课题骨干成员或一般参与人员其他研究人员不符合上述要求的按照方",
+      "category": "申报人",
+      "title": "若存在项目（课题）骨干成员或一般参与人员（其他研究人员）不符合上述要求的，按照方",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "",
+      "workscheme_alignment": "若存在项目（课题）骨干成员或一般参与人员（其他研究人员）不符合上述要求的，按照方案二处理，项目申报团队应承诺在项目立项等后续环节中删除该名申报人。",
+      "excel_disposition_hint": "补充/修改相关材料",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-014_其他_课题单位数量",
+      "category": "其他",
+      "title": "课题/单位数量",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "项目设1名负责人，每个课题设1名负责人，项目负责人可担任其中1个课题的负责人；除特殊说明外，项目下设课题不超过5个，战略前沿技术类项目参与单位（含项目牵头申报单位）总数不超过6家，重大技术装备类项目参与单位（含项目牵头申报单位）总数不超过10家，重大示范验证类项目参与单位（含项目牵头申报单位）总数不超过15家。",
+      "workscheme_alignment": "项目设1名负责人，每个课题设1名负责人，项目负责人可担任其中1个课题的负责人；除特殊说明外，项目下设课题不超过5个，战略前沿技术类项目参与单位（含项目牵头申报单位）总数不超过6家，重大技术装备类项目参与单位（含项目牵头申报单位）总数不超过10家，重大示范验证类项目参与单位（含项目牵头申报单位）总数不超过15家。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-015_其他_推荐申报",
+      "category": "其他",
+      "title": "推荐申报",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（一）由指南规定的推荐单位在规定时间内出具推荐函。\n（二）申报单位同一项目只能通过单个推荐单位申报，不得多头申报和重复申报。\n（三）项目申报材料内容与申报的指南方向相符。\n（四）项目申报材料及附件按格式要求填写完整。",
+      "workscheme_alignment": "申报材料应包含由指南规定的推荐单位在规定时间内出具的推荐函，申报单位同一项目只能通过单个推荐单位申报，不得多头申报和重复申报。",
+      "excel_disposition_hint": "补充/修改相关材料",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-016_其他_一国务院有关部门的科技主管司局_二各省自治区直辖市及新疆生产建设兵",
+      "category": "其他",
+      "title": "（一）国务院有关部门的科技主管司局；\n（二）各省、自治区、直辖市及新疆生产建设兵",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "（一）国务院有关部门的科技主管司局；\n（二）各省、自治区、直辖市及新疆生产建设兵团能源主管部门、科技厅（委、局）。\n各推荐单位应在本单位职能和业务范围内推荐，并对所推荐项目的真实性等负责。",
+      "workscheme_alignment": "推荐单位包括国务院相关部门的科技主管司局，以及各省、自治区、直辖市及新疆生产建设兵团能源主管部门、科技厅（委、局）。各推荐单位于2025年11月18日16:00前通过国科管系统逐项确认推荐项目，并将加盖推荐单位公章的推荐函以电子扫描件上传。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-017_项目受理_截止时间",
+      "category": "项目受理",
+      "title": "截止时间",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "项目申报单位网上填报申报材料的受理时间为：2025年10月15日8:00至2025年11月15日16:00。\n推荐单位于2025年11月18日16:00前通过国科管系统逐项确认推荐项目，并将加盖推荐单位公章的推荐函以电子扫描件上传。",
+      "workscheme_alignment": "形式审查将以国科管系统在材料提交截止时间前收到的申报材料为准，申报材料中所需的附件材料，全部以电子扫描件上传，",
+      "excel_disposition_hint": null,
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-018_申报材料_完备性_规范性_一致性",
+      "category": "申报材料",
+      "title": "完备性\n规范性\n一致性",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "申报材料应包括相关协议和承诺。项目牵头申报单位应与所有课题申报单位签署联合申报协议，并明确协议签署时间；项目牵头申报单位、课题申报单位、项目负责人及课题负责人须签署诚信承诺书，项目牵头申报单位及所有参与单位要落实《关于进一步加强科研诚信建设的若干意见》《关于进一步弘扬科学家精神加强作风和学风建设的意见》要求，加强对申报材料的审核把关，杜绝夸大不实，甚至弄虚作假。\n申报材料须经相关单位推荐。各推荐单位加强对所推荐项目申报材料的审核把关，按时将推荐项目通过国科管系统统一报送。",
+      "workscheme_alignment": "项目申报材料及附件应按规范要求填写完整。申报材料应包括相关协议和承诺。项目牵头申报单位应与所有课题申报单位签署联合申报协议，并明确协议签署时间；项目牵头申报单位、课题申报单位、项目负责人及课题负责人须签署诚信承诺书。",
+      "excel_disposition_hint": null,
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-019_申报材料_对于项目申请材料明显不符合指南规定和申报要求缺少研究目标及内容进度安排研究",
+      "category": "申报材料",
+      "title": "对于项目申请材料明显不符合指南规定和申报要求，缺少研究目标及内容、进度安排、研究",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "",
+      "workscheme_alignment": "对于项目申请材料明显不符合指南规定和申报要求，缺少研究目标及内容、进度安排、研究团队、预算表及编制说明等申报材料基本组成内容的情况，按照方案三处理，形式审查不通过。",
+      "excel_disposition_hint": "形式审查不通过",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-020_申报材料_若存在项目申报材料中遗漏推荐函合作协议一般性证明材料如身份证明材料职称证",
+      "category": "申报材料",
+      "title": "若存在项目申报材料中遗漏推荐函、合作协议、一般性证明材料（如身份证明材料、职称证",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "",
+      "workscheme_alignment": "若存在项目申报材料中遗漏推荐函、合作协议、一般性证明材料（如身份证明材料、职称证书、劳动合同等）、受聘于内地单位的外籍科学家及港澳台地区科学家全职/非全职聘用有效证明材料等，或项目申报材料中应签字、盖章处未按要求签字、盖章，以及项目申报材料不清晰的情况，按照方案二处理，申报团队补充/修改申报材料。",
+      "excel_disposition_hint": "补充/修改相关材料",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-021_经费配套_重大技术装备类项目配套经费与国拨经费比例原则上不低于5:1_重大示范验证类项",
+      "category": "经费配套",
+      "title": "重大技术装备类项目配套经费与国拨经费比例，原则上不低于5:1；\n重大示范验证类项",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "重大技术装备类项目配套经费与国拨经费比例，原则上不低于5:1；\n重大示范验证类项目配套经费与国拨经费比例，原则上不低于6:1。\n重大示范验证类项目中企业牵头的示范类课题的中央财政资金支持方式为后补助，其他均为前补助。\n对于通过答辩评审的项目，如中央财政资金预算被评审核减，在签订任务合同书时原承诺的其他来源资金总额不得减少。",
+      "workscheme_alignment": "重大技术装备类项目配套经费与国拨经费比例，原则上不低于5:1；\n重大示范验证类项目配套经费与国拨经费比例，原则上不低于6:1。",
+      "excel_disposition_hint": "补充/修改相关材料",
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-022_承担年限_项目类型战略前沿技术类实施年限3-4年",
+      "category": "承担年限",
+      "title": "项目类型：战略前沿技术类/实施年限：3-4年",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "项目类型：战略前沿技术类/实施年限：3-4年",
+      "workscheme_alignment": "",
+      "excel_disposition_hint": null,
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-023_承担年限_项目类型重大技术装备类实施年限3-4年",
+      "category": "承担年限",
+      "title": "项目类型：重大技术装备类/实施年限：3-4年",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "项目类型：重大技术装备类/实施年限：3-4年",
+      "workscheme_alignment": "",
+      "excel_disposition_hint": null,
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    },
+    {
+      "id": "FR2026-024_承担年限_项目类型重大示范验证类实施年限4-5年",
+      "category": "承担年限",
+      "title": "项目类型：重大示范验证类/实施年限：4-5年",
+      "source": {
+        "ruleset_id": "形式审查要点【2026】",
+        "spreadsheet_sheet": "条件要求"
+      },
+      "guide_requirement": "项目类型：重大示范验证类/实施年限：4-5年",
+      "workscheme_alignment": "",
+      "excel_disposition_hint": null,
+      "excel_checklisted": true,
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "对照 guide_requirement 与申报书 PDF 中与该要点相关的章节与附件材料做证据抽取与一致性判断"
+      },
+      "section_hints": []
+    }
+  ]
+}

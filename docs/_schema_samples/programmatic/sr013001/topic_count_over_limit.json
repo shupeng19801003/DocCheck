@@ -1,0 +1,17 @@
+{
+  "id": "SR-013-001",
+  "rule_code": "SR-013-001",
+  "conclusion": "不通过",
+  "rationale": "[课题数 ≤ 5：不通过] 课题数 6 > 5。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR013-001-TOPIC_COUNT",
+      "title": "课题数 ≤ 5",
+      "review_result": "不通过",
+      "rationale": "课题数 6 > 5。",
+      "topic_count": 6
+    }
+  ]
+}

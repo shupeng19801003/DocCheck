@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0.0",
+  "$comment": "SR-021：指南附件四类中，仅对企业资质 SPI 区间做多页切段后「每份材料首页」盖章视觉检；联合体/自筹/诚信复用 SR-018、配套盖章视觉、SR-019，不作重复图像扫描。",
+  "items": [
+    {
+      "id": "entity_qualification",
+      "label_zh": "企业资质证明（营业执照、财务状况与审计等附件）",
+      "spi_block_keys": ["entity_qualification"],
+      "reuse_source": null,
+      "require_official_seal": true,
+      "require_handwritten_signature": false,
+      "first_page_seal_per_attached_material": true,
+      "counts_toward_overall_worst": true
+    },
+    {
+      "id": "cooperation_agreement",
+      "label_zh": "联合申请协议（不重复盖章图像扫描）",
+      "spi_block_keys": ["cooperation_agreement"],
+      "reuse_source": "reference_sr018",
+      "counts_toward_overall_worst": false
+    },
+    {
+      "id": "self_funding_proof",
+      "label_zh": "自筹经费来源证明（复用 matching_funds 盖章视觉）",
+      "reuse_source": "matching_funds_stamps",
+      "counts_toward_overall_worst": true
+    },
+    {
+      "id": "integrity_commitments",
+      "label_zh": "诚信承诺书（复用 SR-019 程序化核验）",
+      "reuse_source": "integrity_bundle",
+      "counts_toward_overall_worst": true
+    }
+  ]
+}

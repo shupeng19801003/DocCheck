@@ -1,0 +1,26 @@
+{
+  "id": "SR-002",
+  "rule_code": "SR-002",
+  "conclusion": "疑似有问题",
+  "rationale": "[注册时间早于 2025-01-01：疑似有问题] 对牵头单位与全部参与单位的 registration_date 与截止日期作日期比较；缺失或解析失败计为「疑似有问题」。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+      "title": "注册时间早于 2025-01-01",
+      "review_result": "疑似有问题",
+      "rationale": "对牵头单位与全部参与单位的 registration_date 与截止日期作日期比较；缺失或解析失败计为「疑似有问题」。",
+      "per_unit": [
+        {
+          "role": "lead",
+          "name": "某某大学",
+          "registration_date": "二〇〇〇年八月",
+          "registration_source": null,
+          "review_result": "疑似有问题",
+          "rationale": "牵头单位缺少可解析的注册日期（registration_date='二〇〇〇年八月'）；建议核对营业执照或开启企查查回填。"
+        }
+      ]
+    }
+  ]
+}

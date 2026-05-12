@@ -1,0 +1,48 @@
+{
+  "description": "阶段 A：completed 载荷金标巡检项（不做整 JSON diff）",
+  "expect_status": "completed",
+  "top_level_must_keys": [
+    "schema_version",
+    "job_id",
+    "status",
+    "ruleset_id",
+    "ruleset_version",
+    "items",
+    "summary",
+    "section_page_index",
+    "extracted_application_profile",
+    "matching_funds_consistency",
+    "model",
+    "meta"
+  ],
+  "section_page_index_must_block_keys_in_order": [
+    "project_basic_info"
+  ],
+  "section_page_index_must_contain_block_keys": [
+    "project_basic_info",
+    "attachments"
+  ],
+  "section_page_index_attachments_must_subsection_keys": [
+    "joint_application_agreement",
+    "entity_qualification",
+    "self_funding_source",
+    "commitment_letter"
+  ],
+  "meta_must_have_keys": [
+    "llm_review_context_mode",
+    "pipeline_elapsed_ms",
+    "warnings",
+    "limitations",
+    "llm_usage"
+  ],
+  "meta_llm_review_context_mode": "section_page_index_prioritized",
+  "matching_funds_allowed_status": [
+    "ok",
+    "skipped",
+    "inconclusive",
+    "mismatch",
+    "phase_pending"
+  ],
+  "with_llm_key_items_min_if_key_set": 1,
+  "_comment_with_llm": "若在 CI/本机配置了 LLM Key，可增加：items[].conclusion 存在性（由测试代码分支处理）"
+}

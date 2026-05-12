@@ -1,0 +1,9 @@
+{
+  "id": "SR-004",
+  "rule_code": "SR-004",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：高级职称（含副高）或博士学位、出生日期 ≥ 1966-01-01、年均投入 ≥ 6.0 个月。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

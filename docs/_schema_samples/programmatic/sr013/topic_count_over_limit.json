@@ -1,0 +1,25 @@
+{
+  "id": "SR-013",
+  "rule_code": "SR-013",
+  "conclusion": "不通过",
+  "rationale": "[课题数 ≤ 5：不通过] 课题数 6 > 5。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR013-TOPIC_COUNT",
+      "title": "课题数 ≤ 5",
+      "review_result": "不通过",
+      "rationale": "课题数 6 > 5。",
+      "topic_count": 6
+    },
+    {
+      "check_id": "CHK-SR013-PARTICIPANT_COUNT",
+      "title": "参与单位（含牵头）总数 ≤ 15（重大示范验证类）",
+      "review_result": "通过",
+      "rationale": "参与单位（含牵头）1 家 ≤ 重大示范验证类 上限 15 家（命中关键词「应用示范」）。",
+      "participant_count": 1,
+      "limit": 15
+    }
+  ]
+}

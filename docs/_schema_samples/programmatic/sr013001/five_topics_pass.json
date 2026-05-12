@@ -1,0 +1,9 @@
+{
+  "id": "SR-013-001",
+  "rule_code": "SR-013-001",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：课题数 ≤ 5。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

@@ -1,0 +1,17 @@
+{
+  "description": "第一阶段补丁清单 P-1~P-5 基线 PDF（§七冻结路径）验收参考；金标测试用 tolerances",
+  "funds_project_wan": {
+    "total": 6560,
+    "central_fiscal": 3000,
+    "self_raised": 3560,
+    "tolerance": 50
+  },
+  "topics_count": 5,
+  "project_leader": {
+    "birth_date": "1963-04-06",
+    "age_min": 60,
+    "age_max": 62,
+    "region": "内地",
+    "application_project_type": "应用示范"
+  }
+}

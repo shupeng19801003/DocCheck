@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.2.0",
+  "$comment": "v1.2：第一阶段必选十块用 RESEARCH_GOALS_CONTENT / APPLICANT_RESEARCH_BASE / ENTITY_QUALIFICATION / FINANCIAL_REPORT / SELF_FUNDING_SOURCE 等；旧节（RESEARCH_GOALS_INDICATORS 等）保留供 document_outline 候选。",
+  "template_reference": [
+    {
+      "name": "国家重点研发计划 任务申报书",
+      "type": "pdf",
+      "note": "请以用户提供的盖章 / 正式发布版正文标题为准校对 aliases"
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "COVER_AND_META",
+      "display_name": "封面与基本情况 / 项目基本信息",
+      "description": "项目名称、保密级别、报送渠道、项目负责人与单位等元信息",
+      "aliases": ["项目基本情况表", "项目基本信息表", "项目简表", "项目基本信息"],
+      "match_keywords_zh": ["项目名称", "申报单位", "项目负责人", "项目周期", "项目任务书"],
+      "match_heading_hints": ["一、基本情况", "一、基本信息", "第一部分"]
+    },
+    {
+      "section_id": "PROJECT_SUMMARY_BODY",
+      "display_name": "项目任务（申报）书正文概要",
+      "description": "对项目整体目标与创新点的概括段落",
+      "aliases": ["立项依据与意义", "研究意义"],
+      "match_keywords_zh": ["研究现状", "研究意义", "拟解决的关键问题"],
+      "match_heading_hints": ["二、", "第二部分"]
+    },
+    {
+      "section_id": "RESEARCH_GOALS_INDICATORS",
+      "display_name": "目标与考核指标",
+      "description": "指标体系、定量/定性里程碑",
+      "aliases": ["考核指标", "指标体系", "成果指标"],
+      "match_keywords_zh": ["量化指标", "考核方式", "指标来源"],
+      "match_heading_hints": ["研究目标与考核指标", "项目目标"]
+    },
+    {
+      "section_id": "RESEARCH_CONTENT_ROUTES",
+      "display_name": "研究内容与技术路线 / 项目研究内容",
+      "description": "研究任务分解及技术路线图（PRD 固定键 project_research_content）",
+      "aliases": ["技术路线", "研究方案", "项目研究内容"],
+      "match_keywords_zh": ["关键技术", "研究方法", "技术路线", "研究内容"],
+      "match_heading_hints": ["研究内容与技术路线", "项目研究内容"]
+    },
+    {
+      "section_id": "SCHEDULE_AND_PROGRESS",
+      "display_name": "进度安排",
+      "description": "里程碑、阶段计划、年度进度与完成节点（PRD 固定键 progress_schedule）",
+      "aliases": ["实施计划", "计划进度"],
+      "match_keywords_zh": ["进度安排", "里程碑", "年度计划", "阶段目标", "时间进度"],
+      "match_heading_hints": ["进度安排", "里程碑", "年度计划", "阶段计划"]
+    },
+    {
+      "section_id": "TASK_DIVISION_TEAM",
+      "display_name": "任务分工与研究团队",
+      "description": "课题/任务拆分、组织结构、主要负责人简介",
+      "aliases": ["研究基础", "单位分工", "研究团队"],
+      "match_keywords_zh": ["研究团队", "任务分工", "课题设置", "项目（课题）负责人"],
+      "match_heading_hints": ["任务分解", "研究计划与任务分工"]
+    },
+    {
+      "section_id": "ANNUAL_PLAN_CONDITIONS",
+      "display_name": "年度计划与研究条件保障",
+      "description": "实施周期内年度安排及条件保障承诺",
+      "aliases": [],
+      "match_keywords_zh": ["年度计划", "条件保障", "实验平台"],
+      "match_heading_hints": ["年度计划", "研究条件"]
+    },
+    {
+      "section_id": "FUNDS_TOTAL_AND_MATCHING",
+      "display_name": "经费预算与国拨匹配",
+      "description": "总预算测算、分项预算、自筹与外部配套资金来源说明",
+      "aliases": ["资金预算"],
+      "match_keywords_zh": ["经费测算", "国拨经费", "配套经费", "资金来源", "后补助"],
+      "match_heading_hints": ["经费预算", "资金使用"]
+    },
+    {
+      "section_id": "ATTACHMENTS_INDEX",
+      "display_name": "附件清单目录",
+      "description": "随书附件列表与分页提示",
+      "aliases": [],
+      "match_keywords_zh": ["附件清单", "附件列表", "附表清单"],
+      "match_heading_hints": ["附件清单"]
+    },
+    {
+      "section_id": "RECOMM_LETTER",
+      "display_name": "推荐函与推荐路径",
+      "description": "行业/地方/部委科技主管推荐函盖章页（口语「推荐信」与此同义）",
+      "aliases": ["推荐信"],
+      "match_keywords_zh": ["推荐单位", "推荐函", "推荐信", "推荐意见", "科技主管部门"],
+      "match_heading_hints": ["推荐"]
+    },
+    {
+      "section_id": "JOINT_APPLICATION_AGREEMENT",
+      "display_name": "联合申报 / 合作协议",
+      "description": "课题之间、单位之间的联合分工与知识产权原则",
+      "aliases": ["合作研究协议"],
+      "match_keywords_zh": ["联合申报协议", "合作协议", "合作合同", "任务分工约定"],
+      "match_heading_hints": ["合作协议", "联合申报"]
+    },
+    {
+      "section_id": "ENTITY_ELIGIBILITY_ATTACHMENT",
+      "display_name": "单位资质与时间证明附件",
+      "description": "法人证书、注册资金、存续时间等与主体资格相关材料",
+      "aliases": [],
+      "match_keywords_zh": ["营业执照", "事业单位法人证书", "成立日期", "注册时间"],
+      "match_heading_hints": []
+    },
+    {
+      "section_id": "PERSON_CREDENTIAL_ATTACHMENT",
+      "display_name": "人员资历与聘用合同证明",
+      "description": "学历学位、高级职称、全时/全时比例、聘用合同等",
+      "aliases": [],
+      "match_keywords_zh": ["聘用合同", "职称证书", "学历证明", "身份证", "社保"],
+      "match_heading_hints": []
+    },
+    {
+      "section_id": "INTEL_COMMITMENT_LETTERS",
+      "display_name": "诚信承诺书与作风学风承诺",
+      "description": "项目及课题责任单位、负责人的诚信与学风承诺盖章页",
+      "aliases": ["诚信声明", "作风学风承诺书"],
+      "match_keywords_zh": ["诚信承诺书", "作风学风", "科研诚信", "学风建设"],
+      "match_heading_hints": ["诚信承诺书", "作风学风", "学风建设"]
+    },
+    {
+      "section_id": "MATCHING_FUNDS_COMMITMENT",
+      "display_name": "配套经费承诺书",
+      "description": "各课题/项目配套资金承诺与签章页，用于与申报书预算表对账",
+      "aliases": ["资金承诺", "配套承诺"],
+      "match_keywords_zh": ["配套经费承诺书", "配套资金承诺", "自筹资金承诺", "单位承诺配套"],
+      "match_heading_hints": ["配套经费"]
+    },
+    {
+      "section_id": "MATCHING_SUPPORT_PROOF",
+      "display_name": "配套证明（广义）",
+      "description": "除预算表列示外，证明配套资金与条件的材料：含配套经费承诺书、落实函、银行/审计意见等（PRD 固定键 matching_support_proof；可含子锚点 MATCHING_FUNDS_COMMITMENT）",
+      "aliases": ["配套资金证明", "自筹证明"],
+      "match_keywords_zh": ["配套证明", "配套资金", "资金落实", "配套来源", "配套承诺"],
+      "match_heading_hints": ["配套"]
+    },
+    {
+      "section_id": "RESEARCH_GOALS_CONTENT",
+      "display_name": "研究目标及内容",
+      "description": "合并目标/指标/研究内容/技术路线为单一展示块（与 RESEARCH_GOALS_INDICATORS、RESEARCH_CONTENT_ROUTES 可并存于词表，必选块用本节）",
+      "aliases": ["研究目标", "研究内容", "技术路线", "考核指标", "项目研究内容"],
+      "match_keywords_zh": ["研究目标", "研究内容", "考核指标", "技术路线", "关键技术", "拟解决的关键问题"],
+      "match_heading_hints": ["研究目标", "研究内容与技术路线", "项目研究内容", "考核指标"]
+    },
+    {
+      "section_id": "APPLICANT_RESEARCH_BASE",
+      "display_name": "申报单位及参与单位研究基础",
+      "description": "牵头单位与各参与单位的研究基础、已有成果、相关项目经验",
+      "aliases": ["研究基础", "前期工作基础", "工作基础"],
+      "match_keywords_zh": ["研究基础", "已有成果", "前期工作", "承担的相关科研项目", "现有条件"],
+      "match_heading_hints": ["研究基础", "工作基础", "申报单位.*基础", "参与单位.*基础"]
+    },
+    {
+      "section_id": "ENTITY_QUALIFICATION",
+      "display_name": "企业资质证明",
+      "description": "营业执照、事业单位法人证书、组织机构代码、高新技术企业证书等附件",
+      "aliases": ["单位资质", "法人证明", "营业执照"],
+      "match_keywords_zh": ["营业执照", "事业单位法人证书", "组织机构代码", "高新技术企业", "统一社会信用代码"],
+      "match_heading_hints": ["营业执照", "法人证书", "资质证明"]
+    },
+    {
+      "section_id": "FINANCIAL_REPORT",
+      "display_name": "财务报告",
+      "description": "近三年审计/财务报告，含资产负债表、利润表、现金流量表",
+      "aliases": ["审计报告", "财务报表", "年度财务报告"],
+      "match_keywords_zh": ["财务报告", "审计报告", "资产负债表", "利润表", "现金流量表", "审计意见"],
+      "match_heading_hints": ["财务报告", "审计报告", "资产负债表"]
+    },
+    {
+      "section_id": "SELF_FUNDING_SOURCE",
+      "display_name": "自筹经费来源证明",
+      "description": "自筹/配套资金来源说明、银行存款证明、单位出资承诺等（替代旧 MATCHING_SUPPORT_PROOF 作为必选块时）",
+      "aliases": ["配套经费承诺书", "自筹资金证明", "配套资金证明", "资金落实证明"],
+      "match_keywords_zh": ["自筹经费", "自筹资金", "配套经费", "配套资金", "资金来源", "资金落实", "出资承诺"],
+      "match_heading_hints": ["自筹经费", "配套资金", "资金来源说明"]
+    }
+  ]
+}

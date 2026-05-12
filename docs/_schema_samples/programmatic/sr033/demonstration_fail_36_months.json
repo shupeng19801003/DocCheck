@@ -1,0 +1,17 @@
+{
+  "id": "SR-033",
+  "rule_code": "SR-033",
+  "conclusion": "不通过",
+  "rationale": "[实施年限（第1点）：重大示范验证类 4–5 年：不通过] 实施周期 duration_months=36 个月，不在 重大示范验证类 要求的 48–60 个月（4–5 年）内。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR-033-DURATION_MONTHS",
+      "title": "实施年限（第1点）：重大示范验证类 4–5 年",
+      "review_result": "不通过",
+      "rationale": "实施周期 duration_months=36 个月，不在 重大示范验证类 要求的 48–60 个月（4–5 年）内。",
+      "duration_months": 36
+    }
+  ]
+}

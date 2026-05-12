@@ -1,0 +1,421 @@
+{
+  "section_page_index": {
+    "schema_version": "1.2.0",
+    "blocks": [
+      {
+        "key": "project_basic_info",
+        "label_zh": "项目基本信息表",
+        "catalog_section_id": "COVER_AND_META",
+        "page_range": {
+          "start": 2,
+          "end": 3
+        },
+        "primary_page": 3,
+        "page_range_zh": "第2–3页",
+        "spans": null,
+        "matched_title_text": "项目基本信息表",
+        "confidence": "medium",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "research_goals_content",
+        "label_zh": "研究目标及内容",
+        "catalog_section_id": "RESEARCH_GOALS_CONTENT",
+        "page_range": {
+          "start": 13,
+          "end": 14
+        },
+        "primary_page": 14,
+        "page_range_zh": "第13–14页",
+        "spans": null,
+        "matched_title_text": "考核指标",
+        "confidence": "medium",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "applicant_research_base",
+        "label_zh": "申报单位及参与单位研究基础",
+        "catalog_section_id": "APPLICANT_RESEARCH_BASE",
+        "page_range": {
+          "start": 64,
+          "end": 64
+        },
+        "primary_page": 64,
+        "page_range_zh": "第64页",
+        "spans": null,
+        "matched_title_text": "研究基础",
+        "confidence": "high",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "progress_schedule",
+        "label_zh": "进度安排",
+        "catalog_section_id": "SCHEDULE_AND_PROGRESS",
+        "page_range": {
+          "start": 73,
+          "end": 73
+        },
+        "primary_page": 73,
+        "page_range_zh": "第73页",
+        "spans": null,
+        "matched_title_text": "进度安排",
+        "confidence": "medium",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "research_team",
+        "label_zh": "研究团队",
+        "catalog_section_id": "TASK_DIVISION_TEAM",
+        "page_range": {
+          "start": 83,
+          "end": 83
+        },
+        "primary_page": 83,
+        "page_range_zh": "第83页",
+        "spans": null,
+        "matched_title_text": "研究团队",
+        "confidence": "medium",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "cooperation_agreement",
+        "label_zh": "联合申报协议",
+        "catalog_section_id": "JOINT_APPLICATION_AGREEMENT",
+        "page_range": {
+          "start": 117,
+          "end": 118
+        },
+        "primary_page": 117,
+        "page_range_zh": "第117–118页",
+        "spans": null,
+        "matched_title_text": "联合申报",
+        "confidence": "medium",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "entity_qualification",
+        "label_zh": "企业资质证明",
+        "catalog_section_id": "ENTITY_QUALIFICATION",
+        "page_range": {
+          "start": 192,
+          "end": 206
+        },
+        "primary_page": 204,
+        "page_range_zh": "第192–206页",
+        "spans": null,
+        "matched_title_text": "营业执照",
+        "confidence": "medium",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "financial_report",
+        "label_zh": "财务报告",
+        "catalog_section_id": "FINANCIAL_REPORT",
+        "page_range": {
+          "start": 207,
+          "end": 207
+        },
+        "primary_page": 207,
+        "page_range_zh": "第207页",
+        "spans": null,
+        "matched_title_text": "财务报告",
+        "confidence": "medium",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "self_funding_source",
+        "label_zh": "自筹经费来源证明",
+        "catalog_section_id": "SELF_FUNDING_SOURCE",
+        "page_range": {
+          "start": 239,
+          "end": 250
+        },
+        "primary_page": 239,
+        "page_range_zh": "第239–250页",
+        "spans": null,
+        "matched_title_text": "自筹经费",
+        "confidence": "medium",
+        "status": "located",
+        "notes": null
+      },
+      {
+        "key": "commitment_letters",
+        "label_zh": "诚信承诺书",
+        "catalog_section_id": "INTEL_COMMITMENT_LETTERS",
+        "page_range": {
+          "start": 256,
+          "end": 257
+        },
+        "primary_page": 256,
+        "page_range_zh": "第256–257页",
+        "spans": null,
+        "matched_title_text": "诚信承诺书",
+        "confidence": "low",
+        "status": "located",
+        "notes": null
+      }
+    ]
+  },
+  "document_outline": {
+    "schema_version": "1.2.0",
+    "sections": [
+      {
+        "section_id": "COVER_AND_META",
+        "display_name": "封面与基本情况 / 项目基本信息",
+        "matched_title_text": "项目基本信息表",
+        "page_range": {
+          "start": 2,
+          "end": 3
+        },
+        "primary_page": 3,
+        "page_range_zh": "第2–3页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "PROJECT_SUMMARY_BODY",
+        "display_name": "项目任务（申报）书正文概要",
+        "matched_title_text": "第二部分",
+        "page_range": {
+          "start": 13,
+          "end": 13
+        },
+        "primary_page": 13,
+        "page_range_zh": "第13页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "RESEARCH_GOALS_INDICATORS",
+        "display_name": "目标与考核指标",
+        "matched_title_text": "项目目标",
+        "page_range": {
+          "start": 16,
+          "end": 16
+        },
+        "primary_page": 16,
+        "page_range_zh": "第16页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "RESEARCH_CONTENT_ROUTES",
+        "display_name": "研究内容与技术路线 / 项目研究内容",
+        "matched_title_text": "项目研究内容",
+        "page_range": {
+          "start": 28,
+          "end": 28
+        },
+        "primary_page": 28,
+        "page_range_zh": "第28页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "SCHEDULE_AND_PROGRESS",
+        "display_name": "进度安排",
+        "matched_title_text": "进度安排",
+        "page_range": {
+          "start": 73,
+          "end": 73
+        },
+        "primary_page": 73,
+        "page_range_zh": "第73页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "TASK_DIVISION_TEAM",
+        "display_name": "任务分工与研究团队",
+        "matched_title_text": "研究团队",
+        "page_range": {
+          "start": 83,
+          "end": 83
+        },
+        "primary_page": 83,
+        "page_range_zh": "第83页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "FUNDS_TOTAL_AND_MATCHING",
+        "display_name": "经费预算与国拨匹配",
+        "matched_title_text": "资金使用",
+        "page_range": {
+          "start": 77,
+          "end": 77
+        },
+        "primary_page": 77,
+        "page_range_zh": "第77页",
+        "confidence": "low",
+        "status": "located"
+      },
+      {
+        "section_id": "RECOMM_LETTER",
+        "display_name": "推荐函与推荐路径",
+        "matched_title_text": "推荐",
+        "page_range": {
+          "start": 3,
+          "end": 3
+        },
+        "primary_page": 3,
+        "page_range_zh": "第3页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "JOINT_APPLICATION_AGREEMENT",
+        "display_name": "联合申报 / 合作协议",
+        "matched_title_text": "联合申报",
+        "page_range": {
+          "start": 117,
+          "end": 118
+        },
+        "primary_page": 117,
+        "page_range_zh": "第117–118页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "PERSON_CREDENTIAL_ATTACHMENT",
+        "display_name": "人员资历与聘用合同证明",
+        "matched_title_text": "身份证",
+        "page_range": {
+          "start": 83,
+          "end": 115
+        },
+        "primary_page": 101,
+        "page_range_zh": "第83–115页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "INTEL_COMMITMENT_LETTERS",
+        "display_name": "诚信承诺书与作风学风承诺",
+        "matched_title_text": "诚信承诺书",
+        "page_range": {
+          "start": 256,
+          "end": 257
+        },
+        "primary_page": 256,
+        "page_range_zh": "第256–257页",
+        "confidence": "low",
+        "status": "located"
+      },
+      {
+        "section_id": "RESEARCH_GOALS_CONTENT",
+        "display_name": "研究目标及内容",
+        "matched_title_text": "考核指标",
+        "page_range": {
+          "start": 13,
+          "end": 14
+        },
+        "primary_page": 14,
+        "page_range_zh": "第13–14页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "APPLICANT_RESEARCH_BASE",
+        "display_name": "申报单位及参与单位研究基础",
+        "matched_title_text": "研究基础",
+        "page_range": {
+          "start": 64,
+          "end": 64
+        },
+        "primary_page": 64,
+        "page_range_zh": "第64页",
+        "confidence": "high",
+        "status": "located"
+      },
+      {
+        "section_id": "ENTITY_QUALIFICATION",
+        "display_name": "企业资质证明",
+        "matched_title_text": "营业执照",
+        "page_range": {
+          "start": 192,
+          "end": 206
+        },
+        "primary_page": 204,
+        "page_range_zh": "第192–206页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "FINANCIAL_REPORT",
+        "display_name": "财务报告",
+        "matched_title_text": "财务报告",
+        "page_range": {
+          "start": 207,
+          "end": 207
+        },
+        "primary_page": 207,
+        "page_range_zh": "第207页",
+        "confidence": "medium",
+        "status": "located"
+      },
+      {
+        "section_id": "SELF_FUNDING_SOURCE",
+        "display_name": "自筹经费来源证明",
+        "matched_title_text": "自筹经费",
+        "page_range": {
+          "start": 239,
+          "end": 250
+        },
+        "primary_page": 239,
+        "page_range_zh": "第239–250页",
+        "confidence": "medium",
+        "status": "located"
+      }
+    ]
+  },
+  "extracted_application_profile": {
+    "schema_version": "1.0.0",
+    "extraction_status": "partial",
+    "extraction_methods": [
+      "heuristic_regex_v1",
+      "pdfplumber_table_text_v1"
+    ],
+    "project": {
+      "project_name": "工业控制系统安全保护技术应用示范",
+      "application_project_type": null,
+      "lead_organization": "浙江中控技术股份有限公司",
+      "participating_units": []
+    },
+    "persons": {
+      "project_leader": {
+        "name": "褚健",
+        "organization": null,
+        "age": null,
+        "birth_ym": null,
+        "is_foreigner": null,
+        "region": null,
+        "confidence": "low",
+        "source_section_id": "COVER_AND_META",
+        "source_page": null
+      },
+      "topic_leaders": [],
+      "backbone": [],
+      "general_participants": []
+    },
+    "topics": [],
+    "funds": {
+      "unit": "万元",
+      "currency": "CNY",
+      "project": null,
+      "by_topic": [],
+      "ambiguities": [
+        "表格多列/扫描件/非标准模板时启发式可能漏项；可开启 LLM 补全或后续接 OCR。"
+      ],
+      "funds_note": "万元口径为约定缺省；若以元为单位须在后续版本由模板或 OCR 校准"
+    }
+  }
+}

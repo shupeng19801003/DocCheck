@@ -1,0 +1,25 @@
+{
+  "id": "SR-013",
+  "rule_code": "SR-013",
+  "conclusion": "不通过",
+  "rationale": "[参与单位（含牵头）总数 ≤ 6（战略前沿技术类）：不通过] 参与单位（含牵头）7 家 > 战略前沿技术类 上限 6 家（命中关键词「战略前沿」）。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR013-TOPIC_COUNT",
+      "title": "课题数 ≤ 5",
+      "review_result": "通过",
+      "rationale": "课题数 1 ≤ 5。",
+      "topic_count": 1
+    },
+    {
+      "check_id": "CHK-SR013-PARTICIPANT_COUNT",
+      "title": "参与单位（含牵头）总数 ≤ 6（战略前沿技术类）",
+      "review_result": "不通过",
+      "rationale": "参与单位（含牵头）7 家 > 战略前沿技术类 上限 6 家（命中关键词「战略前沿」）。",
+      "participant_count": 7,
+      "limit": 6
+    }
+  ]
+}

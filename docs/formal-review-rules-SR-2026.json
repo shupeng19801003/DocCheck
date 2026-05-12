@@ -1,0 +1,988 @@
+{
+  "ruleset_id": "2026年项目形式审查规则及管理表",
+  "ruleset_version": "2026-01",
+  "$comment": "由 _tools/extract_sr_mgmt_rules.py 自管理表「审查规则清单」导出，为默认机器审查规则包（SR-001 起）。 section_block_key 与 section_page_index（必选块）api_key 一致，由 merge_rule_definitions_with_review 写入 completed.items[]。review_closed：true 表示本条服务侧关闭自动审查；缺省键时仍由程序 CLOSED_REVIEW_RULE_CODES 兜底。",
+  "items": [
+    {
+      "id": "SR-001",
+      "rule_code": "SR-001",
+      "category": "申报单位",
+      "review_type": "主体资格审查",
+      "review_standard": "项目牵头申报单位和参与单位应为中国大陆境内注册的科研院所、高等学校和企业等",
+      "specific_requirements": "1. 具有独立法人资格\n2. 为中国大陆境内注册的科研院所、高等学校和企业等\n3. 国家机关不得作为申报单位",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "核心审查项，必须严格把关",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 2
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "project_basic_info",
+      "review_closed": false
+    },
+    {
+      "id": "SR-002",
+      "rule_code": "SR-002",
+      "category": "申报单位",
+      "review_type": "注册时间审查",
+      "review_standard": "申报单位注册时间需符合规定期限",
+      "specific_requirements": "1. 注册时间必须在xxxx年xx月xx日前",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "核心审查项，需核查营业执照等证明文件",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 3
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "entity_qualification",
+      "review_closed": false
+    },
+    {
+      "id": "SR-003",
+      "rule_code": "SR-003",
+      "category": "申报单位",
+      "review_type": "诚信状况审查",
+      "review_standard": "申报单位诚信状况需良好",
+      "specific_requirements": "1. 无在惩戒执行期内的科研严重失信行为记录\n2. 无相关社会领域信用“黑名单”记录",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "需通过信用信息平台核查",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 4
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "project_basic_info",
+      "review_closed": true
+    },
+    {
+      "id": "SR-004",
+      "rule_code": "SR-004",
+      "category": "申报人",
+      "review_type": "项目/课题负责人资质审查",
+      "review_standard": "具备相应资质条件",
+      "specific_requirements": "1. 具有高级职称或博士学位\n2. 原则上不超过60周岁（1966年1月1日以后出生）\n3. 每年用于项目（课题）的工作时间不少于6个月",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "需核查职称证书、身份证明、工作时间承诺",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 5
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": false
+    },
+    {
+      "id": "SR-005",
+      "rule_code": "SR-005",
+      "category": "申报人",
+      "review_type": "项目/课题负责人资质审查",
+      "review_standard": "本次申请限项审查",
+      "specific_requirements": "1.项目（课题）负责人应为该项目（课题）主体研究思路的提出者和实际主持研究的科研人员；\n2. 项目负责人是项目资金使用的直接责任人。申报人在本次申报中作为项目（课题）负责人仅限申报1项。",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 6
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": true
+    },
+    {
+      "id": "SR-006",
+      "rule_code": "SR-006",
+      "category": "申报人",
+      "review_type": "项目/课题负责人资质审查",
+      "review_standard": "外籍参与人员审查",
+      "specific_requirements": "1. 受聘于内地单位的外籍科学家及港澳台地区科学家可作为项目（课题）负责人\n2. 全职受聘人员须由内地聘用单位提供全职聘用的有效材料\n3.非全职受聘人员须由内地聘用单位和境外聘用单位同时提供聘用的有效材料。",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "如聘用证明材料缺失，按\"补充/修改相关材料\"处理；如不符合受聘条件，按\"形式审查不通过\"处理",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 7
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": true
+    },
+    {
+      "id": "SR-007",
+      "rule_code": "SR-007",
+      "category": "申报人",
+      "review_type": "指南编制和行政人员审查",
+      "review_standard": "审查项目（课题）负责人是否有指南编制和行政公务人员",
+      "specific_requirements": "存在项目（课题）负责人为本重大专项的专项专家组成员、指南编制专家或总师办、专项办、项目管理中心工作人员，或为中央和地方各级国家机关及港澳特别行政区的公务人员（包括行使科技计划管理职能的其他人员）",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 8
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": true
+    },
+    {
+      "id": "SR-008",
+      "rule_code": "SR-008",
+      "category": "申报人",
+      "review_type": "指南编制和行政人员审查",
+      "review_standard": "审查项目骨干成员或一般参与人员是否有指南编制和行政公务人员",
+      "specific_requirements": "项目骨干成员或一般参与人员（其他研究人员）为本重大专项的专项专家组成员、指南编制专家或总师办、专项办、项目管理中心工作人员，或为中央和地方各级国家机关及港澳特别行政区的公务人员（包括行使科技计划管理职能的其他人员）",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 9
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": true
+    },
+    {
+      "id": "SR-009",
+      "rule_code": "SR-009",
+      "category": "申报人",
+      "review_type": "项目（课题）负责人主持项目数量审查",
+      "review_standard": "项目（课题）负责人/主持在研项目数量需符合规定",
+      "specific_requirements": "1.项目（课题）负责人申报的专项项目和在研国家科技重大专项、国家重点研发计划重点专项项目总数不超过2个\n2. 国家科技重大专项、国家重点研发计划重点专项在研项目（课题）负责人不得作为项目（课题）负责人申报\n补充说明：\n1. 中央财政专项资金预算不超过400万元的\"政府间国际科技创新合作\"重点专项项目和\"战略性科技创新合作\"重点专项港澳台项目，不在限项范围内。\n2. 在研项目（课题）负责人和项目骨干不得因申报新项目而退出在研项目；退出后，在原项目执行期内原则上不得牵头或参与申报新的国家科技重大专项。\n3. 项目任务书执行期（包括获批延期后执行期）到xxxx年xx月xx日前的在研项目（含任务或课题）不在限项范围内。\n4. 对于本重大专项的项目（课题）负责人，需与国家自然科学基金重大项目（限项目负责人和课题负责人）、卓越研究群体项目（原基础科学中心项目，限学术带头人和骨干成员）、国家重大科研仪器研制项目（限部门推荐项目的项目负责人和具有高级职称的主要参与者）实施联合限项，项目（课题）负责人与项目骨干同期申报和在研的以上专项项目数原则上不得超过2个。本重大专项申报项目（课题）负责人不得作为申报和在研国家自然科学基金重大项目、卓越研究群体项目及国家重大科研仪器研制项目的项目（课题）负责人或学术带头人。",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "需核查项目负责人在研项目情况",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 10
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": true
+    },
+    {
+      "id": "SR-010",
+      "rule_code": "SR-010",
+      "category": "申报人",
+      "review_type": "项目（课题）骨干成员或一般参与人员参与项目数量审查",
+      "review_standard": "项目（课题）骨干成员参与项目数量需符合规定",
+      "specific_requirements": "1.项目骨干申报的专项项目和在研国家科技重大专项、国家重点研发计划重点专项项目总数不超过2个\n2. 中央财政专项资金预算不超过400万元的“政府间国际科技创新合作”重点专项项目和“战略性科技创新合作”重点专项港澳台项目，不在限项范围内；\n3. 国家科技重大专项、国家重点研发计划重点专项的在研项目的项目骨干不得因申报新项目而退出在研项目；退出项目研发团队后，在原项目执行期内原则上不得牵头或参与申报新的国家科技重大专项。",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 11
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": true
+    },
+    {
+      "id": "SR-011",
+      "rule_code": "SR-011",
+      "category": "申报人",
+      "review_type": "诚信状况",
+      "review_standard": "项目（课题）负责人诚信状况审查",
+      "specific_requirements": "根据国科管系统反馈的信息，审查项目（课题）负责人或一般参与人员（其他研究人员）诚信状况是否良好，无在惩戒执行期内的科研严重失信行为记录和相关社会领域信用“黑名单”记录。",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 12
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": true
+    },
+    {
+      "id": "SR-012",
+      "rule_code": "SR-012",
+      "category": "申报人",
+      "review_type": "诚信状况",
+      "review_standard": "项目（课题）骨干成员或一般参与人员诚信状况审查",
+      "specific_requirements": "根据国科管系统反馈的信息，审查项目（课题）骨干成员或一般参与人员（其他研究人员）诚信状况诚信状况是否良好，无在惩戒执行期内的科研严重失信行为记录和相关社会领域信用“黑名单”记录。",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 13
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": true
+    },
+    {
+      "id": "SR-013-001",
+      "rule_code": "SR-013-001",
+      "category": "课题设置",
+      "review_type": "课题数量审查",
+      "review_standard": "项目下设课题数量是否符合要求",
+      "specific_requirements": "除特殊说明外，项目下设课题不超过5个。",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": "14a（由原 SR-013 拆分）"
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_goals_content",
+      "review_closed": false
+    },
+    {
+      "id": "SR-013-002",
+      "rule_code": "SR-013-002",
+      "category": "课题设置",
+      "review_type": "参与单位数量审查",
+      "review_standard": "参与单位数量是否符合项目类型要求",
+      "specific_requirements": "战略前沿技术类项目参与单位（含项目牵头申报单位）总数不超过6家；重大技术装备类项目参与单位（含项目牵头申报单位）总数不超过10家；重大示范验证类项目参与单位（含项目牵头申报单位）总数不超过15家。",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": "14b（由原 SR-013 拆分）"
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_goals_content",
+      "review_closed": false
+    },
+    {
+      "id": "SR-014",
+      "rule_code": "SR-014",
+      "category": "课题设置",
+      "review_type": "项目/课题负责人审查",
+      "review_standard": "项目/课题负责人设置是否合理",
+      "specific_requirements": "1. 项目设1名负责人\n2. 每个课题设1名负责人\n3. 项目负责人可担任其中1个课题的负责人；",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 15
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": false
+    },
+    {
+      "id": "SR-015",
+      "rule_code": "SR-015",
+      "category": "推荐申报",
+      "review_type": "推荐单位和材料审查",
+      "review_standard": "推荐函",
+      "specific_requirements": "由指南规定的推荐单位在规定时间内出具推荐函，并加盖推荐单位公章\n推荐单位：推荐单位包括国务院相关部门的科技主管司局，以及各省、自治区、直辖市及新疆生产建设兵团能源主管部门、科技厅（委、局）。\n时间要求：",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "逐项核对，确保无遗漏",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 16
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "project_basic_info",
+      "review_closed": false
+    },
+    {
+      "id": "SR-016",
+      "rule_code": "SR-016",
+      "category": "推荐申报",
+      "review_type": "推荐单位和材料审查",
+      "review_standard": "推荐函提交时间是否符合要求",
+      "specific_requirements": "推荐单位于xxxx年xx月xx日16:00前通过国科管系统逐项确认推荐项目，并将加盖推荐单位公章的推荐函以电子扫描件上传。",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": null,
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 17
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "project_basic_info",
+      "review_closed": false
+    },
+    {
+      "id": "SR-017",
+      "rule_code": "SR-017",
+      "category": "推荐申报",
+      "review_type": "推荐单位和材料审查",
+      "review_standard": "重复推荐",
+      "specific_requirements": "申报单位同一项目只能通过单个推荐单位申报，不得多头申报和重复申报。",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "逐项核对，确保无遗漏",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 18
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "project_basic_info",
+      "review_closed": false
+    },
+    {
+      "id": "SR-018",
+      "rule_code": "SR-018",
+      "category": "申报材料",
+      "review_type": "材料完整性审查",
+      "review_standard": "合作协议",
+      "specific_requirements": "项目牵头申报单位应与所有课题申报单位签署联合申报协议，并明确协议签署时间",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "逐项核对，确保无遗漏",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 19
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "cooperation_agreement",
+      "review_closed": false
+    },
+    {
+      "id": "SR-019-001",
+      "rule_code": "SR-019-001",
+      "category": "申报材料",
+      "review_type": "诚信承诺书审查（单位）",
+      "review_standard": "项目(课题)负责单位诚信承诺书",
+      "specific_requirements": "审查项目牵头申报单位、各课题负责单位是否提供**盖章**的诚信承诺书。",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "各单位盖章页与诚信承诺书要件",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": "20a（由原 SR-019 拆分）"
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "在申报书 PDF 中检索各单位诚信承诺书是否具备**公章/法人章**等形式要件，给出三态结论。"
+      },
+      "section_hints": [],
+      "section_block_key": "commitment_letters",
+      "review_closed": false
+    },
+    {
+      "id": "SR-019-002",
+      "rule_code": "SR-019-002",
+      "category": "申报材料",
+      "review_type": "诚信承诺书审查（负责人）",
+      "review_standard": "项目(课题)负责人诚信承诺书",
+      "specific_requirements": "审查项目负责人、各课题负责人是否提供**本人签字**的诚信承诺书。",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "项目负责人与各课题负责人签字页",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": "20b（由原 SR-019 拆分）"
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "在申报书 PDF 中检索项目/课题负责人诚信承诺书是否具备**手写或电子签**等可辨认签署，给出三态结论。"
+      },
+      "section_hints": [],
+      "section_block_key": "commitment_letters",
+      "review_closed": false
+    },
+    {
+      "id": "SR-020",
+      "rule_code": "SR-020",
+      "category": "申报材料",
+      "review_type": "材料完整性审查",
+      "review_standard": "其他证明材料",
+      "specific_requirements": "1. 一般性证明材料（身份证明、职称证书、劳动合同等）\n2. 外籍科学家及港澳台地区科学家需提交全职/非全职聘用有效证明材料",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "逐项核对，确保无遗漏",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 21
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_team",
+      "review_closed": false
+    },
+    {
+      "id": "SR-021",
+      "rule_code": "SR-021",
+      "category": "申报材料",
+      "review_type": "签字盖章审查",
+      "review_standard": "申报材料需按要求完成签字盖章",
+      "specific_requirements": "1. 所有应签字处需本人亲笔签字\n2. 所有应盖章处需加盖单位有效公章\n3. 签字盖章位置需准确，不得遗漏",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "仔细检查每一页，特别是关键页",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 22
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "disabled_pending",
+          "hint": "服务侧暂行关闭，合并结果为「关闭审查」，不调用模型。"
+        },
+        "llm_focus": "（已关闭）签字盖章形式审，待后续版本。"
+      },
+      "section_hints": [],
+      "section_block_key": "entity_qualification",
+      "review_closed": false
+    },
+    {
+      "id": "SR-022",
+      "rule_code": "SR-022",
+      "category": "申报材料",
+      "review_type": "材料清晰度审查",
+      "review_standard": "申报材料需清晰可辨",
+      "specific_requirements": "1. 扫描件需清晰，无模糊、歪斜\n2. 文字、图片、印章需清晰可识别\n3. 复印件需与原件一致，无篡改痕迹",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "逐页检查，确保阅读质量",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 23
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "disabled_pending",
+          "hint": "服务侧暂行关闭，合并结果为「关闭审查」，不调用模型。"
+        },
+        "llm_focus": "（已关闭）材料清晰度形式审，待后续版本。"
+      },
+      "section_hints": [],
+      "section_block_key": "entity_qualification",
+      "review_closed": true
+    },
+    {
+      "id": "SR-023",
+      "rule_code": "SR-023",
+      "category": "申报材料",
+      "review_type": "材料格式审查",
+      "review_standard": "申报材料需符合规定格式要求",
+      "specific_requirements": "1. 使用指定的申报表格模板\n2. 文档格式、字体、字号符合要求\n3. 附件材料按规定顺序排列\n4. 电子文件命名规范，便于识别",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "对照格式要求逐项检查",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 24
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "disabled_pending",
+          "hint": "服务侧暂行关闭，合并结果为「关闭审查」，不调用模型。"
+        },
+        "llm_focus": "（已关闭）材料格式形式审，待后续版本。"
+      },
+      "section_hints": [],
+      "section_block_key": "project_basic_info",
+      "review_closed": true
+    },
+    {
+      "id": "SR-024",
+      "rule_code": "SR-024",
+      "category": "申报材料",
+      "review_type": "材料内容审查",
+      "review_standard": "申报材料包含要求的必备内容",
+      "specific_requirements": "1.审查是否包含研究目标及内容、进度安排、研究团队、预算表及编制说明等申报材料基本组成内容",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "对照申报书要求逐项检查",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 25
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "required_sections_heuristic_v1",
+          "hint": "必选十块 section_page_index 优先（研究目标及内容/进度安排/研究团队；预算侧 financial_report 或 project_basic_info）；not_found 时回退抽取与全文关键词。"
+        },
+        "llm_focus": "（本条由程序化覆盖）版式异常或关键词漏检时请人工对照申报要求。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_goals_content",
+      "review_closed": false
+    },
+    {
+      "id": "SR-025",
+      "rule_code": "SR-025",
+      "category": "项目内容",
+      "review_type": "研究内容相关性审查",
+      "review_standard": "项目研究内容需符合申报指南要求",
+      "specific_requirements": "1. 研究方向与指南规定一致\n2. 研究内容不超出指南范围\n3. 研究目标与指南要求相匹配",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "对照申报指南仔细核对",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 26
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_goals_content",
+      "review_closed": false
+    },
+    {
+      "id": "SR-026",
+      "rule_code": "SR-026",
+      "category": "项目内容",
+      "review_type": "创新性审查",
+      "review_standard": "项目需具备一定的创新性",
+      "specific_requirements": "1. 研究内容具有创新性，不重复已有研究\n2. 技术路线具有创新性，有独特的解决方案\n3. 预期成果具有创新性，能形成自主知识产权",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "评估研究内容的创新程度",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 27
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_goals_content",
+      "review_closed": false
+    },
+    {
+      "id": "SR-027",
+      "rule_code": "SR-027",
+      "category": "项目内容",
+      "review_type": "可行性审查",
+      "review_standard": "项目实施需具备可行性",
+      "specific_requirements": "1. 技术路线可行，具有可操作性\n2. 研究方案合理，步骤清晰\n3. 具备实施项目所需的条件和资源",
+      "excel_disposition": "形式审查不通过",
+      "severity": "hard_fail",
+      "review_focus": "评估项目实施的可行性",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 28
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "none",
+          "hint": null
+        },
+        "llm_focus": "结合 review_standard 与 specific_requirements，在申报书 PDF 中检索证据并给出三态结论（通过/不通过/疑似有问题）。"
+      },
+      "section_hints": [],
+      "section_block_key": "research_goals_content",
+      "review_closed": false
+    },
+    {
+      "id": "SR-028",
+      "rule_code": "SR-028",
+      "category": "经费配套",
+      "review_type": "配套经费与国拨经费比例审查",
+      "review_standard": "配套经费与国拨经费比例需符合规定",
+      "specific_requirements": "1. 先识别项目类别；重大技术装备类：配套与国拨不低于 5:1；重大示范验证类：不低于 6:1\n（战略前沿等不适用本条。仅依赖申报书抽取的国拨与项目级配套。）",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "项目类别判定 + 比例",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 29
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "funding_ratio_by_project_kind",
+          "hint": "服务侧程序化：类型识别；装备 5:1、示范 6:1。不依赖 matching_funds_consistency。"
+        },
+        "llm_focus": "复杂版式、扫描件可人工复核。"
+      },
+      "section_hints": [],
+      "section_block_key": "self_funding_source",
+      "review_closed": false
+    },
+    {
+      "id": "SR-029",
+      "rule_code": "SR-029",
+      "category": "经费配套",
+      "review_type": "各课题配套资金与总配套一致性",
+      "review_standard": "各课题配套资金相加等于项目总配套经费",
+      "specific_requirements": "各课题配套资金相加是否等于总配套经费：等于通过，不等于不通过。",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "课题累加 vs 项目总配套（配套对账）",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 30
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "matching_topics_sum_vs_total",
+          "hint": "服务侧程序化：matching_funds_consistency.checks.topics_sum_vs_total。"
+        },
+        "llm_focus": "对账异常时的申报书表述可人工复核。"
+      },
+      "section_hints": [],
+      "section_block_key": "self_funding_source",
+      "review_closed": false
+    },
+    {
+      "id": "SR-030",
+      "rule_code": "SR-030",
+      "category": "经费配套",
+      "review_type": "各单位配套经费与总配套一致性",
+      "review_standard": "各单位配套经费之和相加等于项目总配套经费",
+      "specific_requirements": "各单位配套经费之和是否等于总配套经费：等于通过，不等于不通过。",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "文字描述/盖章承诺书各家累加 vs 总数",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 31
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "matching_units_sum_vs_total",
+          "hint": "服务侧程序化：narrative_sum_vs_total / commitments_sum_vs_total。"
+        },
+        "llm_focus": "二者均缺失时记疑似；可人工对照 PDF。"
+      },
+      "section_hints": [],
+      "section_block_key": "self_funding_source",
+      "review_closed": false
+    },
+    {
+      "id": "SR-031",
+      "rule_code": "SR-031",
+      "category": "经费配套",
+      "review_type": "配套经费证明材料完整性",
+      "review_standard": "各家提供配套经费证明材料",
+      "specific_requirements": "对「自筹经费来源」文字描述中列出的、承担配套资金的单位，审查是否均提供配套经费证明材料（盖章自筹来源证明等解析命中）；并非全体参与单位均须提供。",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "by_unit_from_narrative 所列单位 vs 承诺书解析命中",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 32
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "matching_unit_commitment_proofs",
+          "hint": "服务侧程序化：extracted.by_unit_from_narrative.units 与 by_unit_from_commitments 单位名对齐；不以申报书参与单位全表为准。"
+        },
+        "llm_focus": "扫描件/非标抬头可人工复核。"
+      },
+      "section_hints": [],
+      "section_block_key": "self_funding_source",
+      "review_closed": false
+    },
+    {
+      "id": "SR-032",
+      "rule_code": "SR-032",
+      "category": "经费配套",
+      "review_type": "任务合同书签订时配套资金承诺审查",
+      "review_standard": "签订任务合同书时原承诺的配套资金总额不得减少",
+      "specific_requirements": "签订任务合同书时，原承诺的配套资金总额是否减少：减少不通过，不减少通过。（本条暂时关闭自动审查。）",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "合同签订阶段资金承诺一致性",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 33
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "disabled_pending",
+          "hint": "服务侧暂行关闭，合并结论「关闭审查」。"
+        },
+        "llm_focus": "（已关闭）待后续版本。"
+      },
+      "section_hints": [],
+      "section_block_key": "self_funding_source",
+      "review_closed": true
+    },
+    {
+      "id": "SR-033",
+      "rule_code": "SR-033",
+      "category": "承担年限",
+      "review_type": "项目实施年限审查（按项目类别）",
+      "review_standard": "项目实施年限需符合规定",
+      "specific_requirements": "1. 先识别项目类型：战略前沿技术类 3–4 年；重大技术装备类 3–4 年；重大示范验证类 4–5 年\n2. 年限设置合理，与研究内容相匹配（不自动审）\n3. 在规定时间内可完成研究目标（不自动审）",
+      "excel_disposition": "补充/修改相关材料",
+      "severity": "supplement",
+      "review_focus": "类别 + duration_months 与规定区间",
+      "excel_human_result_column": null,
+      "source": {
+        "management_workbook": "2026 年项目形式审查规则及管理表.xlsx",
+        "sheet": "审查规则清单",
+        "row": 34
+      },
+      "check_profile": {
+        "mode": "hybrid",
+        "programmatic": {
+          "type": "duration_by_project_kind",
+          "hint": "服务侧程序化：_classify_project_type + duration_months；第 2、3 点不自动审。"
+        },
+        "llm_focus": "（本条由程序化覆盖年限区间）表述与抽取不一致时请人工核对。"
+      },
+      "section_hints": [],
+      "section_block_key": "progress_schedule",
+      "review_closed": false
+    }
+  ],
+  "": "review_closed：true 表示本条服务侧不作自动审查（关闭审查）；缺省时仍由程序内 CLOSED_REVIEW_RULE_CODES 兜底。"
+}

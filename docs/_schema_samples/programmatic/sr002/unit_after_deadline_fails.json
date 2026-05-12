@@ -1,0 +1,40 @@
+{
+  "id": "SR-002",
+  "rule_code": "SR-002",
+  "conclusion": "不通过",
+  "rationale": "[注册时间早于 2025-01-01：不通过] 比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+      "title": "注册时间早于 2025-01-01",
+      "review_result": "不通过",
+      "rationale": "比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+      "per_unit": [
+        {
+          "role": "lead",
+          "name": "某某大学",
+          "registration_source": null,
+          "review_result": "通过",
+          "rationale": "高等院校（名称形态），SR-002 本条默认通过。",
+          "registration_date": "1999-08-15",
+          "effective_registration_source": null,
+          "registration_date_used_for_sr002": null,
+          "business_license_snapshot": null
+        },
+        {
+          "role": "participant",
+          "name": "新成立科技有限公司",
+          "registration_source": "profile",
+          "review_result": "不通过",
+          "rationale": "参与单位成立/注册日期 2025-06-30 不早于截止日期 2025-01-01（采纳来源：profile）。",
+          "registration_date": "2025-06-30",
+          "effective_registration_source": "profile",
+          "registration_date_used_for_sr002": "2025-06-30",
+          "business_license_snapshot": null
+        }
+      ]
+    }
+  ]
+}

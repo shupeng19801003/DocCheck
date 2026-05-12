@@ -1,0 +1,9 @@
+{
+  "id": "SR-028",
+  "rule_code": "SR-028",
+  "conclusion": "通过",
+  "rationale": "程序化核验通过：项目类型识别、规则适用范围。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": null
+}

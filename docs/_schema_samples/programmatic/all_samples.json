@@ -1,0 +1,1561 @@
+{
+  "schema_version": "1.0.0",
+  "description": "由程序化 SR 单测产出的全部 merged-item 样例聚合。FE 取这一份即可拿到所有 SR 的所有场景；单文件浏览见同目录下 sr*/ 子目录。",
+  "sr_count": 10,
+  "scenario_count": 59,
+  "by_sr": {
+    "SR-001": {
+      "empty_profile": {
+        "id": "SR-001",
+        "rule_code": "SR-001",
+        "conclusion": "疑似有问题",
+        "rationale": "程序化项无法核验（结论=未检，归并为「疑似有问题」）。 未抽取到牵头单位或参与单位名称，程序化项无法核验。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR001-LEGAL_PERSON",
+            "title": "具有独立法人资格",
+            "review_result": "未检",
+            "rationale": "无单位信息。",
+            "per_unit": []
+          },
+          {
+            "check_id": "CHK-SR001-MAINLAND_ELIGIBLE",
+            "title": "中国大陆境内注册的科研院所、高等学校和企业等",
+            "review_result": "未检",
+            "rationale": "无单位信息。",
+            "per_unit": []
+          },
+          {
+            "check_id": "CHK-SR001-NO_STATE_ORGAN_APPLICANT",
+            "title": "国家机关不得作为申报单位",
+            "review_result": "未检",
+            "rationale": "无牵头单位名称。",
+            "per_unit": []
+          }
+        ]
+      },
+      "hk_in_name": {
+        "id": "SR-001",
+        "rule_code": "SR-001",
+        "conclusion": "不通过",
+        "rationale": "[中国大陆境内注册的科研院所、高等学校和企业等：不通过] 港澳台关键词 + 抽取「单位性质」与名称形态的联合判断。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR001-LEGAL_PERSON",
+            "title": "具有独立法人资格",
+            "review_result": "通过",
+            "rationale": "基于统一社会信用代码与单位性质的启发式核验，非法律效力认定。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "香港某某研究院",
+                "review_result": "通过",
+                "rationale": "存在统一社会信用代码或有效形态的 组织机构代码（18 位统一码或既往 9 位代码），推定为登记主体。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR001-MAINLAND_ELIGIBLE",
+            "title": "中国大陆境内注册的科研院所、高等学校和企业等",
+            "review_result": "不通过",
+            "rationale": "港澳台关键词 + 抽取「单位性质」与名称形态的联合判断。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "香港某某研究院",
+                "review_result": "不通过",
+                "rationale": "名称或所在地出现港澳台/境外相关表述。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR001-NO_STATE_ORGAN_APPLICANT",
+            "title": "国家机关不得作为申报单位",
+            "review_result": "通过",
+            "rationale": "牵头单位与参与单位名称均与常见机关/司法序列模式比对，任一命中即不通过。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "香港某某研究院",
+                "review_result": "通过",
+                "rationale": "牵头单位名称未命中常见国家机关高风险模式。"
+              }
+            ]
+          }
+        ]
+      },
+      "lead_government_organ": {
+        "id": "SR-001",
+        "rule_code": "SR-001",
+        "conclusion": "不通过",
+        "rationale": "[具有独立法人资格：疑似有问题] 基于统一社会信用代码与单位性质的启发式核验，非法律效力认定。；[中国大陆境内注册的科研院所、高等学校和企业等：疑似有问题] 港澳台关键词 + 抽取「单位性质」与名称形态的联合判断。；[国家机关不得作为申报单位：不通过] 牵头单位与参与单位名称均与常见机关/司法序列模式比对，任一命中即不通过。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR001-LEGAL_PERSON",
+            "title": "具有独立法人资格",
+            "review_result": "疑似有问题",
+            "rationale": "基于统一社会信用代码与单位性质的启发式核验，非法律效力认定。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某省某市人民政府",
+                "review_result": "疑似有问题",
+                "rationale": "缺少统一社会信用代码/有效组织机构代码且性质/名称不足以推定法人资格。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR001-MAINLAND_ELIGIBLE",
+            "title": "中国大陆境内注册的科研院所、高等学校和企业等",
+            "review_result": "疑似有问题",
+            "rationale": "港澳台关键词 + 抽取「单位性质」与名称形态的联合判断。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某省某市人民政府",
+                "review_result": "疑似有问题",
+                "rationale": "无法从抽取字段判断是否属于科研院所、高等学校或企业等允许类型。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR001-NO_STATE_ORGAN_APPLICANT",
+            "title": "国家机关不得作为申报单位",
+            "review_result": "不通过",
+            "rationale": "牵头单位与参与单位名称均与常见机关/司法序列模式比对，任一命中即不通过。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某省某市人民政府",
+                "review_result": "不通过",
+                "rationale": "牵头单位名称高度疑似国家机关或党政机关/司法序列，形式上不符合「不得作为申报单位」。"
+              }
+            ]
+          }
+        ]
+      },
+      "lead_with_credit_code_and_college": {
+        "id": "SR-001",
+        "rule_code": "SR-001",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：具有独立法人资格、中国大陆境内注册的科研院所、高等学校和企业等、国家机关不得作为申报单位。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "participant_government_organ": {
+        "id": "SR-001",
+        "rule_code": "SR-001",
+        "conclusion": "不通过",
+        "rationale": "[具有独立法人资格：疑似有问题] 基于统一社会信用代码与单位性质的启发式核验，非法律效力认定。；[中国大陆境内注册的科研院所、高等学校和企业等：疑似有问题] 港澳台关键词 + 抽取「单位性质」与名称形态的联合判断。；[国家机关不得作为申报单位：不通过] 牵头单位与参与单位名称均与常见机关/司法序列模式比对，任一命中即不通过。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR001-LEGAL_PERSON",
+            "title": "具有独立法人资格",
+            "review_result": "疑似有问题",
+            "rationale": "基于统一社会信用代码与单位性质的启发式核验，非法律效力认定。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某大学",
+                "review_result": "通过",
+                "rationale": "存在统一社会信用代码或有效形态的 组织机构代码（18 位统一码或既往 9 位代码），推定为登记主体。"
+              },
+              {
+                "role": "participant",
+                "name": "某某省发展和改革委员会",
+                "review_result": "疑似有问题",
+                "rationale": "缺少统一社会信用代码/有效组织机构代码且性质/名称不足以推定法人资格。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR001-MAINLAND_ELIGIBLE",
+            "title": "中国大陆境内注册的科研院所、高等学校和企业等",
+            "review_result": "疑似有问题",
+            "rationale": "港澳台关键词 + 抽取「单位性质」与名称形态的联合判断。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某大学",
+                "review_result": "通过",
+                "rationale": "单位性质「大专院校」落在允许的组织类型表述内。"
+              },
+              {
+                "role": "participant",
+                "name": "某某省发展和改革委员会",
+                "review_result": "疑似有问题",
+                "rationale": "无法从抽取字段判断是否属于科研院所、高等学校或企业等允许类型。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR001-NO_STATE_ORGAN_APPLICANT",
+            "title": "国家机关不得作为申报单位",
+            "review_result": "不通过",
+            "rationale": "牵头单位与参与单位名称均与常见机关/司法序列模式比对，任一命中即不通过。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某大学",
+                "review_result": "通过",
+                "rationale": "牵头单位名称未命中常见国家机关高风险模式。"
+              },
+              {
+                "role": "participant",
+                "name": "某某省发展和改革委员会",
+                "review_result": "不通过",
+                "rationale": "参与单位名称高度疑似国家机关或党政机关/司法序列，形式上不符合「不得作为申报单位」。"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "SR-002": {
+      "all_units_before_default_deadline": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：注册时间早于 2025-01-01。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "custom_deadline": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "不通过",
+        "rationale": "[注册时间早于 2024-01-01：不通过] 比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+            "title": "注册时间早于 2024-01-01",
+            "review_result": "不通过",
+            "rationale": "比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某实业有限公司",
+                "registration_source": "profile",
+                "review_result": "不通过",
+                "rationale": "牵头单位成立/注册日期 2024-06-30 不早于截止日期 2024-01-01（采纳来源：profile）。",
+                "registration_date": "2024-06-30",
+                "effective_registration_source": "profile",
+                "registration_date_used_for_sr002": "2024-06-30",
+                "business_license_snapshot": null
+              }
+            ]
+          }
+        ]
+      },
+      "deadline_boundary_equal_is_fail": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "不通过",
+        "rationale": "[注册时间早于 2025-01-01：不通过] 比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+            "title": "注册时间早于 2025-01-01",
+            "review_result": "不通过",
+            "rationale": "比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某科技股份有限公司",
+                "registration_source": "profile",
+                "review_result": "不通过",
+                "rationale": "牵头单位成立/注册日期 2025-01-01 不早于截止日期 2025-01-01（采纳来源：profile）。",
+                "registration_date": "2025-01-01",
+                "effective_registration_source": "profile",
+                "registration_date_used_for_sr002": "2025-01-01",
+                "business_license_snapshot": null
+              }
+            ]
+          }
+        ]
+      },
+      "empty_profile": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "疑似有问题",
+        "rationale": "程序化项无法核验（结论=未检，归并为「疑似有问题」）。 未抽取到牵头单位或参与单位名称，程序化项无法核验。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+            "title": "注册时间早于 2025-01-01",
+            "review_result": "未检",
+            "rationale": "无单位信息。",
+            "per_unit": []
+          }
+        ]
+      },
+      "lead_only_via_string": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：注册时间早于 2025-01-01。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "missing_date_company_is_suspect": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "疑似有问题",
+        "rationale": "[注册时间早于 2025-01-01：疑似有问题] 比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+            "title": "注册时间早于 2025-01-01",
+            "review_result": "疑似有问题",
+            "rationale": "比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某科技有限公司",
+                "registration_source": null,
+                "review_result": "疑似有问题",
+                "rationale": "牵头单位缺少可用的成立/注册日期：档案 registration_date=None；盖章营业执照路径不可用。 建议核对执照或开启企查查回填。",
+                "registration_date": null,
+                "effective_registration_source": null,
+                "registration_date_used_for_sr002": null,
+                "business_license_snapshot": null
+              }
+            ]
+          }
+        ]
+      },
+      "missing_date_is_suspect": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "疑似有问题",
+        "rationale": "[注册时间早于 2025-01-01：疑似有问题] 对牵头单位与全部参与单位的 registration_date 与截止日期作日期比较；缺失或解析失败计为「疑似有问题」。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+            "title": "注册时间早于 2025-01-01",
+            "review_result": "疑似有问题",
+            "rationale": "对牵头单位与全部参与单位的 registration_date 与截止日期作日期比较；缺失或解析失败计为「疑似有问题」。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某大学",
+                "registration_date": null,
+                "registration_source": null,
+                "review_result": "疑似有问题",
+                "rationale": "牵头单位缺少可解析的注册日期（registration_date=None）；建议核对营业执照或开启企查查回填。"
+              }
+            ]
+          }
+        ]
+      },
+      "missing_date_university_is_exempt_pass": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：注册时间早于 2025-01-01。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "unit_after_deadline_fails": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "不通过",
+        "rationale": "[注册时间早于 2025-01-01：不通过] 比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+            "title": "注册时间早于 2025-01-01",
+            "review_result": "不通过",
+            "rationale": "比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某大学",
+                "registration_source": null,
+                "review_result": "通过",
+                "rationale": "高等院校（名称形态），SR-002 本条默认通过。",
+                "registration_date": "1999-08-15",
+                "effective_registration_source": null,
+                "registration_date_used_for_sr002": null,
+                "business_license_snapshot": null
+              },
+              {
+                "role": "participant",
+                "name": "新成立科技有限公司",
+                "registration_source": "profile",
+                "review_result": "不通过",
+                "rationale": "参与单位成立/注册日期 2025-06-30 不早于截止日期 2025-01-01（采纳来源：profile）。",
+                "registration_date": "2025-06-30",
+                "effective_registration_source": "profile",
+                "registration_date_used_for_sr002": "2025-06-30",
+                "business_license_snapshot": null
+              }
+            ]
+          }
+        ]
+      },
+      "unparseable_date_company_is_suspect": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "疑似有问题",
+        "rationale": "[注册时间早于 2025-01-01：疑似有问题] 比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+            "title": "注册时间早于 2025-01-01",
+            "review_result": "疑似有问题",
+            "rationale": "比对成立/注册日期与截止日期：营业执照扫描加盖公章且可读成立日期时优先采纳 VL 识别；否则沿用档案及企查查。高校、科研院所、事业单位、军队单位默认不适用本条。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某科技有限公司",
+                "registration_source": null,
+                "review_result": "疑似有问题",
+                "rationale": "牵头单位缺少可用的成立/注册日期：档案 registration_date='二〇〇〇年八月'；盖章营业执照路径不可用。 建议核对执照或开启企查查回填。",
+                "registration_date": "二〇〇〇年八月",
+                "effective_registration_source": null,
+                "registration_date_used_for_sr002": null,
+                "business_license_snapshot": null
+              }
+            ]
+          }
+        ]
+      },
+      "unparseable_date_is_suspect": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "疑似有问题",
+        "rationale": "[注册时间早于 2025-01-01：疑似有问题] 对牵头单位与全部参与单位的 registration_date 与截止日期作日期比较；缺失或解析失败计为「疑似有问题」。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR002-REGISTRATION_BEFORE_CUTOFF",
+            "title": "注册时间早于 2025-01-01",
+            "review_result": "疑似有问题",
+            "rationale": "对牵头单位与全部参与单位的 registration_date 与截止日期作日期比较；缺失或解析失败计为「疑似有问题」。",
+            "per_unit": [
+              {
+                "role": "lead",
+                "name": "某某大学",
+                "registration_date": "二〇〇〇年八月",
+                "registration_source": null,
+                "review_result": "疑似有问题",
+                "rationale": "牵头单位缺少可解析的注册日期（registration_date='二〇〇〇年八月'）；建议核对营业执照或开启企查查回填。"
+              }
+            ]
+          }
+        ]
+      },
+      "unparseable_date_university_is_exempt_pass": {
+        "id": "SR-002",
+        "rule_code": "SR-002",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：注册时间早于 2025-01-01。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      }
+    },
+    "SR-004": {
+      "age_overaged_fails": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "不通过",
+        "rationale": "[出生日期 ≥ 1966-01-01：不通过] 对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称（含副高）或博士学位",
+            "review_result": "通过",
+            "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "钱五",
+                "title": "教授",
+                "degree": "博士",
+                "review_result": "通过",
+                "rationale": "项目负责人钱五：满足高级职称 / 博士学位（title='教授', degree='博士'）。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "不通过",
+            "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "钱五",
+                "birth_date": "1960-01-01",
+                "review_result": "不通过",
+                "rationale": "项目负责人钱五：出生日期 1960-01-01 早于 1966-01-01，形式上超过 60 周岁。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "通过",
+            "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "钱五",
+                "total_invested_months": 18,
+                "duration_months": 36,
+                "per_year_months": 6.0,
+                "review_result": "通过",
+                "rationale": "项目负责人钱五：总投入 18 月 / 3 年 = 年均 6.00 月 ≥ 6.0。"
+              }
+            ]
+          }
+        ]
+      },
+      "birth_date_unparseable_is_suspect": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "疑似有问题",
+        "rationale": "[出生日期 ≥ 1966-01-01：疑似有问题] 对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称（含副高）或博士学位",
+            "review_result": "通过",
+            "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "孙六",
+                "title": "教授",
+                "degree": "博士",
+                "review_result": "通过",
+                "rationale": "项目负责人孙六：满足高级职称 / 博士学位（title='教授', degree='博士'）。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "疑似有问题",
+            "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "孙六",
+                "birth_date": "1980年5月",
+                "review_result": "疑似有问题",
+                "rationale": "项目负责人孙六：出生日期原文 '1980年5月' 无法解析为 YYYY-MM-DD，建议人工核对身份证件。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "通过",
+            "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "孙六",
+                "total_invested_months": 18,
+                "duration_months": 36,
+                "per_year_months": 6.0,
+                "review_result": "通过",
+                "rationale": "项目负责人孙六：总投入 18 月 / 3 年 = 年均 6.00 月 ≥ 6.0。"
+              }
+            ]
+          }
+        ]
+      },
+      "custom_thresholds": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：高级职称（含副高）或博士学位、出生日期 ≥ 1960-01-01、年均投入 ≥ 4.0 个月。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "empty_profile": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "疑似有问题",
+        "rationale": "程序化项无法核验（结论=未检，归并为「疑似有问题」）。 未抽取到项目负责人或课题负责人，程序化项无法核验。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称或博士学位",
+            "review_result": "未检",
+            "rationale": "无人员信息。",
+            "per_person": []
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "未检",
+            "rationale": "无人员信息。",
+            "per_person": []
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "未检",
+            "rationale": "无人员信息。",
+            "per_person": []
+          }
+        ]
+      },
+      "low_title_no_degree_fails": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "不通过",
+        "rationale": "[高级职称（含副高）或博士学位：不通过] 对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称（含副高）或博士学位",
+            "review_result": "不通过",
+            "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "吴八",
+                "title": "助理工程师",
+                "degree": "学士",
+                "review_result": "不通过",
+                "rationale": "项目负责人吴八：title='助理工程师'、degree='学士'，未识别到「高级职称（含副高）或博士学位」。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "通过",
+            "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "吴八",
+                "birth_date": "1980-01-01",
+                "review_result": "通过",
+                "rationale": "项目负责人吴八：出生日期 1980-01-01 ≥ 截止日期 1966-01-01。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "通过",
+            "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "吴八",
+                "total_invested_months": 18,
+                "duration_months": 36,
+                "per_year_months": 6.0,
+                "review_result": "通过",
+                "rationale": "项目负责人吴八：总投入 18 月 / 3 年 = 年均 6.00 月 ≥ 6.0。"
+              }
+            ]
+          }
+        ]
+      },
+      "missing_duration_months_is_suspect": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "疑似有问题",
+        "rationale": "[年均投入 ≥ 6.0 个月：疑似有问题] 总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称（含副高）或博士学位",
+            "review_result": "通过",
+            "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "赵十一",
+                "title": "教授",
+                "degree": "博士",
+                "review_result": "通过",
+                "rationale": "项目负责人赵十一：满足高级职称 / 博士学位（title='教授', degree='博士'）。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "通过",
+            "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "赵十一",
+                "birth_date": "1980-01-01",
+                "review_result": "通过",
+                "rationale": "项目负责人赵十一：出生日期 1980-01-01 ≥ 截止日期 1966-01-01。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "疑似有问题",
+            "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "赵十一",
+                "total_invested_months": 18,
+                "duration_months": null,
+                "per_year_months": null,
+                "review_result": "疑似有问题",
+                "rationale": "项目负责人赵十一：项目执行周期 duration_months 缺失，无法由总月数 18 推算年均。"
+              }
+            ]
+          }
+        ]
+      },
+      "missing_invested_months_is_suspect": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "疑似有问题",
+        "rationale": "[年均投入 ≥ 6.0 个月：疑似有问题] 总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称（含副高）或博士学位",
+            "review_result": "通过",
+            "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "王十",
+                "title": "教授",
+                "degree": "博士",
+                "review_result": "通过",
+                "rationale": "项目负责人王十：满足高级职称 / 博士学位（title='教授', degree='博士'）。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "通过",
+            "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "王十",
+                "birth_date": "1980-01-01",
+                "review_result": "通过",
+                "rationale": "项目负责人王十：出生日期 1980-01-01 ≥ 截止日期 1966-01-01。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "疑似有问题",
+            "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "王十",
+                "total_invested_months": null,
+                "duration_months": 36,
+                "per_year_months": null,
+                "review_result": "疑似有问题",
+                "rationale": "项目负责人王十：未抽取到「投入本项目全时工作时间」（表 6 缺该列或无对应行）。"
+              }
+            ]
+          }
+        ]
+      },
+      "months_below_threshold_fails": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "不通过",
+        "rationale": "[年均投入 ≥ 6.0 个月：不通过] 总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称（含副高）或博士学位",
+            "review_result": "通过",
+            "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "郑九",
+                "title": "教授",
+                "degree": "博士",
+                "review_result": "通过",
+                "rationale": "项目负责人郑九：满足高级职称 / 博士学位（title='教授', degree='博士'）。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "通过",
+            "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "郑九",
+                "birth_date": "1980-01-01",
+                "review_result": "通过",
+                "rationale": "项目负责人郑九：出生日期 1980-01-01 ≥ 截止日期 1966-01-01。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "不通过",
+            "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "郑九",
+                "total_invested_months": 12,
+                "duration_months": 36,
+                "per_year_months": 4.0,
+                "review_result": "不通过",
+                "rationale": "项目负责人郑九：总投入 12 月 / 3 年 = 年均 4.00 月 < 6.0。"
+              }
+            ]
+          }
+        ]
+      },
+      "no_title_no_degree_is_suspect": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "疑似有问题",
+        "rationale": "[高级职称（含副高）或博士学位：疑似有问题] 对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称（含副高）或博士学位",
+            "review_result": "疑似有问题",
+            "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "周七",
+                "title": null,
+                "degree": null,
+                "review_result": "疑似有问题",
+                "rationale": "项目负责人周七：未抽取到 title / degree 字段。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "通过",
+            "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "周七",
+                "birth_date": "1980-01-01",
+                "review_result": "通过",
+                "rationale": "项目负责人周七：出生日期 1980-01-01 ≥ 截止日期 1966-01-01。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "通过",
+            "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "周七",
+                "total_invested_months": 18,
+                "duration_months": 36,
+                "per_year_months": 6.0,
+                "review_result": "通过",
+                "rationale": "项目负责人周七：总投入 18 月 / 3 年 = 年均 6.00 月 ≥ 6.0。"
+              }
+            ]
+          }
+        ]
+      },
+      "pl_doctorate_age_ok_months_ok_via_general_lookup": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：高级职称（含副高）或博士学位、出生日期 ≥ 1966-01-01、年均投入 ≥ 6.0 个月。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "topic_leader_overaged_drives_overall_fail": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "不通过",
+        "rationale": "[出生日期 ≥ 1966-01-01：不通过] 对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR004-TITLE_OR_DOCTORATE",
+            "title": "高级职称（含副高）或博士学位",
+            "review_result": "通过",
+            "rationale": "对每位负责人 title / degree 做关键词匹配（教授/研究员/副高/高工/博士 等）。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "PL",
+                "title": "教授",
+                "degree": "博士",
+                "review_result": "通过",
+                "rationale": "项目负责人PL：满足高级职称 / 博士学位（title='教授', degree='博士'）。"
+              },
+              {
+                "role": "topic_leader",
+                "name": "TL-old",
+                "title": "教授",
+                "degree": "博士",
+                "review_result": "通过",
+                "rationale": "课题负责人TL-old：满足高级职称 / 博士学位（title='教授', degree='博士'）。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-AGE_LIMIT",
+            "title": "出生日期 ≥ 1966-01-01",
+            "review_result": "不通过",
+            "rationale": "对每位负责人 birth_date 与截止出生日期做日期比较；解析失败计为「疑似有问题」并写明原文。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "PL",
+                "birth_date": "1980-01-01",
+                "review_result": "通过",
+                "rationale": "项目负责人PL：出生日期 1980-01-01 ≥ 截止日期 1966-01-01。"
+              },
+              {
+                "role": "topic_leader",
+                "name": "TL-old",
+                "birth_date": "1955-08-15",
+                "review_result": "不通过",
+                "rationale": "课题负责人TL-old：出生日期 1955-08-15 早于 1966-01-01，形式上超过 60 周岁。"
+              }
+            ]
+          },
+          {
+            "check_id": "CHK-SR004-WORKING_MONTHS",
+            "title": "年均投入 ≥ 6.0 个月",
+            "review_result": "通过",
+            "rationale": "总投入月数（表 6）÷ (duration_months / 12) = 年均月数；缺总月数或缺执行周期均计为「疑似有问题」。",
+            "per_person": [
+              {
+                "role": "project_leader",
+                "name": "PL",
+                "total_invested_months": 18,
+                "duration_months": 36,
+                "per_year_months": 6.0,
+                "review_result": "通过",
+                "rationale": "项目负责人PL：总投入 18 月 / 3 年 = 年均 6.00 月 ≥ 6.0。"
+              },
+              {
+                "role": "topic_leader",
+                "name": "TL-old",
+                "total_invested_months": 18,
+                "duration_months": 36,
+                "per_year_months": 6.0,
+                "review_result": "通过",
+                "rationale": "课题负责人TL-old：总投入 18 月 / 3 年 = 年均 6.00 月 ≥ 6.0。"
+              }
+            ]
+          }
+        ]
+      },
+      "topic_leader_senior_title": {
+        "id": "SR-004",
+        "rule_code": "SR-004",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：高级职称（含副高）或博士学位、出生日期 ≥ 1966-01-01、年均投入 ≥ 6.0 个月。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      }
+    },
+    "SR-013": {
+      "demonstration_over_unit_limit": {
+        "id": "SR-013",
+        "rule_code": "SR-013",
+        "conclusion": "不通过",
+        "rationale": "[参与单位（含牵头）总数 ≤ 15（重大示范验证类）：不通过] 参与单位（含牵头）25 家 > 重大示范验证类 上限 15 家（命中关键词「应用示范」）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-TOPIC_COUNT",
+            "title": "课题数 ≤ 5",
+            "review_result": "通过",
+            "rationale": "课题数 5 ≤ 5。",
+            "topic_count": 5
+          },
+          {
+            "check_id": "CHK-SR013-PARTICIPANT_COUNT",
+            "title": "参与单位（含牵头）总数 ≤ 15（重大示范验证类）",
+            "review_result": "不通过",
+            "rationale": "参与单位（含牵头）25 家 > 重大示范验证类 上限 15 家（命中关键词「应用示范」）。",
+            "participant_count": 25,
+            "limit": 15
+          }
+        ]
+      },
+      "demonstration_within_limit": {
+        "id": "SR-013",
+        "rule_code": "SR-013",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：课题数 ≤ 5、参与单位（含牵头）总数 ≤ 15（重大示范验证类）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "empty_profile_unknown_type_overall_suspect": {
+        "id": "SR-013",
+        "rule_code": "SR-013",
+        "conclusion": "疑似有问题",
+        "rationale": "[课题数 ≤ 5：未检] 项目类型未识别，按口径不展开本子项比对。；[参与单位（含牵头）总数 ≤ 类型上限：未检] 项目类型未识别，无法确定参与单位上限。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-TOPIC_COUNT",
+            "title": "课题数 ≤ 5",
+            "review_result": "未检",
+            "rationale": "项目类型未识别，按口径不展开本子项比对。",
+            "topic_count": 0
+          },
+          {
+            "check_id": "CHK-SR013-PARTICIPANT_COUNT",
+            "title": "参与单位（含牵头）总数 ≤ 类型上限",
+            "review_result": "未检",
+            "rationale": "项目类型未识别，无法确定参与单位上限。",
+            "participant_count": 0,
+            "limit": null
+          }
+        ]
+      },
+      "major_equipment_limit_10": {
+        "id": "SR-013",
+        "rule_code": "SR-013",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：课题数 ≤ 5、参与单位（含牵头）总数 ≤ 10（重大技术装备类）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "strategic_frontier_limit_6": {
+        "id": "SR-013",
+        "rule_code": "SR-013",
+        "conclusion": "不通过",
+        "rationale": "[参与单位（含牵头）总数 ≤ 6（战略前沿技术类）：不通过] 参与单位（含牵头）7 家 > 战略前沿技术类 上限 6 家（命中关键词「战略前沿」）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-TOPIC_COUNT",
+            "title": "课题数 ≤ 5",
+            "review_result": "通过",
+            "rationale": "课题数 1 ≤ 5。",
+            "topic_count": 1
+          },
+          {
+            "check_id": "CHK-SR013-PARTICIPANT_COUNT",
+            "title": "参与单位（含牵头）总数 ≤ 6（战略前沿技术类）",
+            "review_result": "不通过",
+            "rationale": "参与单位（含牵头）7 家 > 战略前沿技术类 上限 6 家（命中关键词「战略前沿」）。",
+            "participant_count": 7,
+            "limit": 6
+          }
+        ]
+      },
+      "topic_count_over_limit": {
+        "id": "SR-013",
+        "rule_code": "SR-013",
+        "conclusion": "不通过",
+        "rationale": "[课题数 ≤ 5：不通过] 课题数 6 > 5。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-TOPIC_COUNT",
+            "title": "课题数 ≤ 5",
+            "review_result": "不通过",
+            "rationale": "课题数 6 > 5。",
+            "topic_count": 6
+          },
+          {
+            "check_id": "CHK-SR013-PARTICIPANT_COUNT",
+            "title": "参与单位（含牵头）总数 ≤ 15（重大示范验证类）",
+            "review_result": "通过",
+            "rationale": "参与单位（含牵头）1 家 ≤ 重大示范验证类 上限 15 家（命中关键词「应用示范」）。",
+            "participant_count": 1,
+            "limit": 15
+          }
+        ]
+      },
+      "unknown_type_overall_suspect_does_not_compare": {
+        "id": "SR-013",
+        "rule_code": "SR-013",
+        "conclusion": "疑似有问题",
+        "rationale": "[课题数 ≤ 5：未检] 项目类型未识别，按口径不展开本子项比对。；[参与单位（含牵头）总数 ≤ 类型上限：未检] 项目类型未识别，无法确定参与单位上限。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-TOPIC_COUNT",
+            "title": "课题数 ≤ 5",
+            "review_result": "未检",
+            "rationale": "项目类型未识别，按口径不展开本子项比对。",
+            "topic_count": 50
+          },
+          {
+            "check_id": "CHK-SR013-PARTICIPANT_COUNT",
+            "title": "参与单位（含牵头）总数 ≤ 类型上限",
+            "review_result": "未检",
+            "rationale": "项目类型未识别，无法确定参与单位上限。",
+            "participant_count": 50,
+            "limit": null
+          }
+        ]
+      }
+    },
+    "SR-013001": {
+      "empty_topics_suspect": {
+        "id": "SR-013-001",
+        "rule_code": "SR-013-001",
+        "conclusion": "疑似有问题",
+        "rationale": "[课题数 ≤ 5：疑似有问题] 未抽取到任何课题（topics 为空）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-001-TOPIC_COUNT",
+            "title": "课题数 ≤ 5",
+            "review_result": "疑似有问题",
+            "rationale": "未抽取到任何课题（topics 为空）。",
+            "topic_count": 0
+          }
+        ]
+      },
+      "five_topics_pass": {
+        "id": "SR-013-001",
+        "rule_code": "SR-013-001",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：课题数 ≤ 5。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "topic_count_over_limit": {
+        "id": "SR-013-001",
+        "rule_code": "SR-013-001",
+        "conclusion": "不通过",
+        "rationale": "[课题数 ≤ 5：不通过] 课题数 6 > 5。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-001-TOPIC_COUNT",
+            "title": "课题数 ≤ 5",
+            "review_result": "不通过",
+            "rationale": "课题数 6 > 5。",
+            "topic_count": 6
+          }
+        ]
+      }
+    },
+    "SR-013002": {
+      "demonstration_over_unit_limit": {
+        "id": "SR-013-002",
+        "rule_code": "SR-013-002",
+        "conclusion": "不通过",
+        "rationale": "[参与单位（含牵头）总数 ≤ 15（重大示范验证类）：不通过] 参与单位（含牵头）25 家 > 重大示范验证类 上限 15 家（命中关键词「应用示范」）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-002-PARTICIPANT_COUNT",
+            "title": "参与单位（含牵头）总数 ≤ 15（重大示范验证类）",
+            "review_result": "不通过",
+            "rationale": "参与单位（含牵头）25 家 > 重大示范验证类 上限 15 家（命中关键词「应用示范」）。",
+            "participant_count": 25,
+            "limit": 15
+          }
+        ]
+      },
+      "demonstration_within_limit": {
+        "id": "SR-013-002",
+        "rule_code": "SR-013-002",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：参与单位（含牵头）总数 ≤ 15（重大示范验证类）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "major_equipment_limit_10": {
+        "id": "SR-013-002",
+        "rule_code": "SR-013-002",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：参与单位（含牵头）总数 ≤ 10（重大技术装备类）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "strategic_frontier_limit_6": {
+        "id": "SR-013-002",
+        "rule_code": "SR-013-002",
+        "conclusion": "不通过",
+        "rationale": "[参与单位（含牵头）总数 ≤ 6（战略前沿技术类）：不通过] 参与单位（含牵头）7 家 > 战略前沿技术类 上限 6 家（命中关键词「战略前沿」）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-002-PARTICIPANT_COUNT",
+            "title": "参与单位（含牵头）总数 ≤ 6（战略前沿技术类）",
+            "review_result": "不通过",
+            "rationale": "参与单位（含牵头）7 家 > 战略前沿技术类 上限 6 家（命中关键词「战略前沿」）。",
+            "participant_count": 7,
+            "limit": 6
+          }
+        ]
+      },
+      "unknown_type_suspect": {
+        "id": "SR-013-002",
+        "rule_code": "SR-013-002",
+        "conclusion": "疑似有问题",
+        "rationale": "[参与单位总数 vs 类型上限：未检] 项目类型未识别，无法确定上限。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-002-PARTICIPANT_COUNT",
+            "title": "参与单位总数 vs 类型上限",
+            "review_result": "未检",
+            "rationale": "项目类型未识别，无法确定上限。",
+            "participant_count": 0,
+            "limit": null
+          }
+        ]
+      },
+      "unknown_type_uncompared": {
+        "id": "SR-013-002",
+        "rule_code": "SR-013-002",
+        "conclusion": "疑似有问题",
+        "rationale": "[参与单位总数 vs 类型上限：未检] 项目类型未识别，无法确定上限。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR013-002-PARTICIPANT_COUNT",
+            "title": "参与单位总数 vs 类型上限",
+            "review_result": "未检",
+            "rationale": "项目类型未识别，无法确定上限。",
+            "participant_count": 50,
+            "limit": null
+          }
+        ]
+      }
+    },
+    "SR-014": {
+      "empty_profile_all_suspect": {
+        "id": "SR-014",
+        "rule_code": "SR-014",
+        "conclusion": "疑似有问题",
+        "rationale": "[项目设 1 名负责人：疑似有问题] 未抽取到项目负责人姓名（persons.project_leader.name 为空）。；[每个课题均设 1 名负责人：疑似有问题] 未抽取到任何课题（topics 为空）。；[项目负责人最多兼任 1 个课题负责人：疑似有问题] 项目负责人姓名缺失，无法核验是否兼任课题。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR014-PROJECT_LEADER_SINGLE",
+            "title": "项目设 1 名负责人",
+            "review_result": "疑似有问题",
+            "rationale": "未抽取到项目负责人姓名（persons.project_leader.name 为空）。"
+          },
+          {
+            "check_id": "CHK-SR014-TOPIC_LEADERS_PRESENT",
+            "title": "每个课题均设 1 名负责人",
+            "review_result": "疑似有问题",
+            "rationale": "未抽取到任何课题（topics 为空）。",
+            "missing_count": 0
+          },
+          {
+            "check_id": "CHK-SR014-PL_TOPIC_OVERLAP",
+            "title": "项目负责人最多兼任 1 个课题负责人",
+            "review_result": "疑似有问题",
+            "rationale": "项目负责人姓名缺失，无法核验是否兼任课题。",
+            "concurrency": 0
+          }
+        ]
+      },
+      "missing_project_leader_is_suspect": {
+        "id": "SR-014",
+        "rule_code": "SR-014",
+        "conclusion": "疑似有问题",
+        "rationale": "[项目设 1 名负责人：疑似有问题] 未抽取到项目负责人姓名（persons.project_leader.name 为空）。；[项目负责人最多兼任 1 个课题负责人：疑似有问题] 项目负责人姓名缺失，无法核验是否兼任课题。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR014-PROJECT_LEADER_SINGLE",
+            "title": "项目设 1 名负责人",
+            "review_result": "疑似有问题",
+            "rationale": "未抽取到项目负责人姓名（persons.project_leader.name 为空）。"
+          },
+          {
+            "check_id": "CHK-SR014-TOPIC_LEADERS_PRESENT",
+            "title": "每个课题均设 1 名负责人",
+            "review_result": "通过",
+            "rationale": "全部 1 个课题均已抽取到负责人姓名。",
+            "missing_count": 0
+          },
+          {
+            "check_id": "CHK-SR014-PL_TOPIC_OVERLAP",
+            "title": "项目负责人最多兼任 1 个课题负责人",
+            "review_result": "疑似有问题",
+            "rationale": "项目负责人姓名缺失，无法核验是否兼任课题。",
+            "concurrency": 0
+          }
+        ]
+      },
+      "missing_topic_leader_is_suspect": {
+        "id": "SR-014",
+        "rule_code": "SR-014",
+        "conclusion": "疑似有问题",
+        "rationale": "[每个课题均设 1 名负责人：疑似有问题] 以下课题未抽取到负责人姓名：2, 3（按口径归为疑似）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR014-PROJECT_LEADER_SINGLE",
+            "title": "项目设 1 名负责人",
+            "review_result": "通过",
+            "rationale": "已识别项目负责人：X。"
+          },
+          {
+            "check_id": "CHK-SR014-TOPIC_LEADERS_PRESENT",
+            "title": "每个课题均设 1 名负责人",
+            "review_result": "疑似有问题",
+            "rationale": "以下课题未抽取到负责人姓名：2, 3（按口径归为疑似）。",
+            "missing_count": 2
+          },
+          {
+            "check_id": "CHK-SR014-PL_TOPIC_OVERLAP",
+            "title": "项目负责人最多兼任 1 个课题负责人",
+            "review_result": "通过",
+            "rationale": "项目负责人 X 未兼任任何课题，符合规则。",
+            "concurrency": 0
+          }
+        ]
+      },
+      "normal_pass_pl_concurrent_one_topic": {
+        "id": "SR-014",
+        "rule_code": "SR-014",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：项目设 1 名负责人、每个课题均设 1 名负责人、项目负责人最多兼任 1 个课题负责人。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "pl_concurrent_two_topics_fails": {
+        "id": "SR-014",
+        "rule_code": "SR-014",
+        "conclusion": "不通过",
+        "rationale": "[项目负责人最多兼任 1 个课题负责人：不通过] 项目负责人 X 同时担任了 2 个课题负责人（1, 2），超过「最多兼任 1 个」。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR014-PROJECT_LEADER_SINGLE",
+            "title": "项目设 1 名负责人",
+            "review_result": "通过",
+            "rationale": "已识别项目负责人：X。"
+          },
+          {
+            "check_id": "CHK-SR014-TOPIC_LEADERS_PRESENT",
+            "title": "每个课题均设 1 名负责人",
+            "review_result": "通过",
+            "rationale": "全部 3 个课题均已抽取到负责人姓名。",
+            "missing_count": 0
+          },
+          {
+            "check_id": "CHK-SR014-PL_TOPIC_OVERLAP",
+            "title": "项目负责人最多兼任 1 个课题负责人",
+            "review_result": "不通过",
+            "rationale": "项目负责人 X 同时担任了 2 个课题负责人（1, 2），超过「最多兼任 1 个」。",
+            "concurrency": 2
+          }
+        ]
+      },
+      "pl_not_in_any_topic_is_pass": {
+        "id": "SR-014",
+        "rule_code": "SR-014",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：项目设 1 名负责人、每个课题均设 1 名负责人、项目负责人最多兼任 1 个课题负责人。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      }
+    },
+    "SR-028": {
+      "major_equipment_ratio_pass_and_checks": {
+        "id": "SR-028",
+        "rule_code": "SR-028",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：项目类型识别、配套与国拨比例 ≥ 5:1（重大技术装备类）。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "wrong_type_na": {
+        "id": "SR-028",
+        "rule_code": "SR-028",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：项目类型识别、规则适用范围。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      }
+    },
+    "SR-032": {
+      "equipment_pass_boundary": {
+        "id": "SR-032",
+        "rule_code": "SR-032",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：实施年限（第1点）：重大技术装备类 3–4 年。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "strategic_on_sr032_na": {
+        "id": "SR-032",
+        "rule_code": "SR-032",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：实施年限（第1点）：重大技术装备类 3–4 年。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      }
+    },
+    "SR-033": {
+      "demonstration_36_months_fails": {
+        "id": "SR-033",
+        "rule_code": "SR-033",
+        "conclusion": "不通过",
+        "rationale": "[实施年限与类别要求：不通过] duration_months=36 个月，不在「重大示范验证类」要求的 48–60 个月（4–5 年）内。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR033-PROJECT_KIND",
+            "title": "项目类别识别",
+            "review_result": "通过",
+            "rationale": "识别为「重大示范验证类」（关键词命中：「应用示范」）；适用年限区间为 4–5 年（48–60 个月）。",
+            "classified_kind": "major_demonstration"
+          },
+          {
+            "check_id": "CHK-SR033-DURATION_FOR_KIND",
+            "title": "实施年限与类别要求",
+            "review_result": "不通过",
+            "rationale": "duration_months=36 个月，不在「重大示范验证类」要求的 48–60 个月（4–5 年）内。",
+            "duration_months": 36,
+            "allowed_months_min": 48,
+            "allowed_months_max": 60,
+            "classified_kind": "major_demonstration"
+          }
+        ]
+      },
+      "demonstration_boundary_48": {
+        "id": "SR-033",
+        "rule_code": "SR-033",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：实施年限（第1点）：重大示范验证类 4–5 年。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      },
+      "demonstration_fail_36_months": {
+        "id": "SR-033",
+        "rule_code": "SR-033",
+        "conclusion": "不通过",
+        "rationale": "[实施年限（第1点）：重大示范验证类 4–5 年：不通过] 实施周期 duration_months=36 个月，不在 重大示范验证类 要求的 48–60 个月（4–5 年）内。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": [
+          {
+            "check_id": "CHK-SR-033-DURATION_MONTHS",
+            "title": "实施年限（第1点）：重大示范验证类 4–5 年",
+            "review_result": "不通过",
+            "rationale": "实施周期 duration_months=36 个月，不在 重大示范验证类 要求的 48–60 个月（4–5 年）内。",
+            "duration_months": 36
+          }
+        ]
+      },
+      "demonstration_pass_54": {
+        "id": "SR-033",
+        "rule_code": "SR-033",
+        "conclusion": "通过",
+        "rationale": "程序化核验通过：实施年限（第1点）：重大示范验证类 4–5 年。",
+        "evidence": [],
+        "review_method": "programmatic",
+        "sub_checks": null
+      }
+    }
+  }
+}

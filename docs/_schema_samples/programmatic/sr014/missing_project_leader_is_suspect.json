@@ -1,0 +1,30 @@
+{
+  "id": "SR-014",
+  "rule_code": "SR-014",
+  "conclusion": "疑似有问题",
+  "rationale": "[项目设 1 名负责人：疑似有问题] 未抽取到项目负责人姓名（persons.project_leader.name 为空）。；[项目负责人最多兼任 1 个课题负责人：疑似有问题] 项目负责人姓名缺失，无法核验是否兼任课题。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR014-PROJECT_LEADER_SINGLE",
+      "title": "项目设 1 名负责人",
+      "review_result": "疑似有问题",
+      "rationale": "未抽取到项目负责人姓名（persons.project_leader.name 为空）。"
+    },
+    {
+      "check_id": "CHK-SR014-TOPIC_LEADERS_PRESENT",
+      "title": "每个课题均设 1 名负责人",
+      "review_result": "通过",
+      "rationale": "全部 1 个课题均已抽取到负责人姓名。",
+      "missing_count": 0
+    },
+    {
+      "check_id": "CHK-SR014-PL_TOPIC_OVERLAP",
+      "title": "项目负责人最多兼任 1 个课题负责人",
+      "review_result": "疑似有问题",
+      "rationale": "项目负责人姓名缺失，无法核验是否兼任课题。",
+      "concurrency": 0
+    }
+  ]
+}

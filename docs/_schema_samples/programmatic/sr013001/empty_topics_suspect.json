@@ -1,0 +1,17 @@
+{
+  "id": "SR-013-001",
+  "rule_code": "SR-013-001",
+  "conclusion": "疑似有问题",
+  "rationale": "[课题数 ≤ 5：疑似有问题] 未抽取到任何课题（topics 为空）。",
+  "evidence": [],
+  "review_method": "programmatic",
+  "sub_checks": [
+    {
+      "check_id": "CHK-SR013-001-TOPIC_COUNT",
+      "title": "课题数 ≤ 5",
+      "review_result": "疑似有问题",
+      "rationale": "未抽取到任何课题（topics 为空）。",
+      "topic_count": 0
+    }
+  ]
+}
